@@ -1,3 +1,38 @@
+# JOS Fit PWA v1.23.2 · scroll a inicio al cambiar de pestaña
+
+Reproducido en vivo (navegador, 26 Nov 07:04–07:09, v1.23.1): al bajar en
+Hoy y tocar Perfil, `scrollY` se quedaba en 773 px (no se reiniciaba a 0)
+y el contenido de la pestaña destino aparecía empujado ~1,700 px hacia
+abajo, con un hueco negro arriba. El usuario tenía que subir a mano.
+
+Causa: `html{scroll-behavior:smooth}` convertía el `scrollTo(0,0)` de
+`go()` en una animación que el re-render (`renderAll()`) y el anclaje de
+scroll del navegador interrumpían; el reset no llegaba a 0 y la posición
+anterior se conservaba. Además, la visibilidad de las pestañas inactivas
+dependía solo de la clase, sin un `display` en línea que garantizara que
+no ocuparan espacio.
+
+Corrección (directa, sin ZIP de por medio):
+- `html{scroll-behavior:auto}` — se acabó el scroll suave global. Los
+  `scrollIntoView({behavior:'smooth'})` puntuales (glosario, check-in,
+  tipo de alimento) siguen animando porque lo piden explícito.
+- Nuevo `scrollTopNow()`: `scrollTo({top:0,left:0,behavior:'instant'})`
+  + `scrollTop=0` en `documentElement` y `body`.
+- `go()` ahora fija `display:block/none` en línea por pestaña (además
+  de la clase), y resetea el scroll después de `renderAll()`, en doble
+  `requestAnimationFrame` y con un `setTimeout` de 150 ms que reintenta
+  si `scrollY` sigue sin ser 0.
+- Caché nueva `josfit-pwa-v1-23-2`. `tutorialVersion` sigue en 1.23.
+
+## Pruebas para el teléfono (v1.23.2)
+
+1. Abrir la app y confirmar que diga v1.23.2 (pie de Perfil).
+2. En Hoy, bajar hasta abajo y tocar Perfil, Progreso y Nutrición: cada
+   pestaña debe aparecer desde arriba al instante, sin hueco negro y
+   sin tener que subir.
+3. Repetir la prueba 2 del teléfono de v1.23 (selector "Porción
+   doméstica" con porciones reales).
+
 # JOS Fit PWA v1.23.1 · corrección de navegación
 
 Sobre v1.23 (commit 40dff28, tag v1.23), solo cambia la navegación entre
