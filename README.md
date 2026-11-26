@@ -1,3 +1,84 @@
+# JOS Fit PWA v1.23 · correcciones de revisión (ítems 31–44)
+
+## v1.23 — paquete de correcciones
+
+Verificado en revisión estática el 26 nov 2026: `node --check` PASS en el
+script de `index.html` y en `sw.js`. OneSignal no se tocó (App ID y
+`path: '/jos-fit'` intactos).
+
+31. Porciones domésticas: la ficha de alimento muestra el selector
+    "Porción doméstica" con las porciones reales del alimento y "100 g"
+    al final; el valor por defecto es la primera porción doméstica
+    (huevo 50 g, tortilla 30 g). La definición efectiva es la última
+    `renderFoodDetail` del archivo; la definición sombreada heredada de
+    v1.22 sigue presente como código muerto (deuda técnica: eliminarla
+    en una versión futura).
+32. "Borrar datos" pide confirmación y borra los registros locales,
+    volviendo al onboarding; quedó en su propia sección "Eliminar
+    datos", separada de Exportar/Importar.
+33. Al cambiar de pestaña se fuerza el repintado: el contenido aparece
+    al instante sin desplazar.
+34. Editor de descanso con contraste legible (diálogo oscuro, texto claro).
+35. Al guardar objetivos manuales, si las calorías están por debajo del
+    basal o implican un déficit agresivo frente al mantenimiento,
+    aparece una advertencia con basal y mantenimiento y pide confirmar
+    (no bloquea).
+36. Chips de hora por campo con ventanas con sentido (entrenamiento
+    mañana y tarde, incl. 17:00; fin de jornada 16:00–20:00; desayuno
+    06:00–10:00; comida 12:00–15:00; cena 18:00–21:00); el campo nativo
+    sigue siendo la vía principal. "Inicio de jornada" queda vacío si
+    no se escribe (sin valores inventados). Los horarios de comida usan
+    una sola fuente de verdad.
+37. "?" del glosario abre el glosario y expande y desplaza hasta el
+    término; NEAT añadido al glosario.
+38. Una sola fuente de verdad para el sueño habitual: el Coach usa el
+    valor declarado.
+39. Áreas seguras: el contenido ya no queda tapado por las barras
+    flotantes, la navegación inferior ni los toasts (margen inferior
+    dinámico).
+40. Diálogo de perfil con scroll interno y acciones fijas; el splash
+    muestra indicador de carga.
+41. Textos corregidos: espacios ("1 día activo"), singulares ("1 serie",
+    "1 ejercicio", "1 sesión", "1 PR"), sin celebraciones
+    desproporcionadas el día 1, sin doble punto en "Meta activa".
+42. Catálogo con guía: la variante "Genérico" se marca como sugerida al
+    buscar huevo y tortilla.
+43. Todos los marcadores de versión en v1.23 (pie, manifiesto, caché
+    del service worker `josfit-pwa-v1-23`, `tutorialVersion` 1.23,
+    comentario de `sw.js`).
+44. Nombre unificado: "Ver ejemplo" en todas partes (sin "Modo demo").
+
+## Pruebas para el teléfono (v1.23)
+
+1. Abrir la app y confirmar que diga v1.23 (pie de Perfil).
+2. Abrir huevo, tortilla y arroz desde búsqueda, catálogo y frecuentes:
+   aparece el selector "Porción doméstica" con las porciones reales y
+   "100 g" al final; el valor por defecto es la porción doméstica
+   (huevo 50 g, tortilla 30 g).
+3. Perfil → "Borrar datos": pide confirmación y tras confirmar vuelve
+   al onboarding con los datos borrados.
+4. Cambiar entre pestañas: el contenido aparece al instante, sin desplazar.
+5. Editor de descanso en sesión: título y valor legibles.
+6. Guardar 1200 kcal manual: aparece la advertencia con basal y
+   mantenimiento; al confirmar, se guarda.
+7. Chips de hora por campo con ventanas con sentido; 17:00/14:00/20:00
+   se fijan y persisten; Hoy y Perfil muestran la misma hora de cena.
+8. "?" de NEAT y de RIR abren el glosario en el término expandido;
+   NEAT está en la lista.
+9. Con sueño habitual 7 h, ningún texto menciona 7.5 h.
+10. Ningún botón o campo queda tapado por barras, navegación o toasts.
+11. Pasos 1, 2 y 4 del perfil con encabezado visible; splash con
+    indicador de carga.
+12. Textos corregidos ("1 día activo", "1 serie", "1 sesión", "1 PR",
+    sin doble punto en "Meta activa").
+13. Buscar huevo y tortilla muestra una sugerencia clara.
+14. Quedarse 60 s en una pestaña que no sea Hoy: no auto-revierte.
+15. Modo ejemplo no toca los datos reales.
+16. Perfil → Recordatorios → "Estado del push": diagnóstico visible;
+    mandar una notificación de prueba desde el panel de OneSignal y
+    confirmar que LLEGA al iPhone (esta es la prueba que decide si el
+    push funciona).
+
 # JOS Fit PWA v1.22 · correcciones de revisión
 
 ## Base y compatibilidad
@@ -31,7 +112,7 @@
 - JavaScript inline de `index.html`: `node --check` PASS.
 - `sw.js`: `node --check` PASS.
 - `OneSignalSDKWorker.js`: `node --check` PASS.
-- Caché: `josfit-pwa-v1-22`.
+- Caché: `josfit-pwa-v1-23`.
 - Worker OneSignal importa `./sw.js?v=1.22`.
 - Paquete: 9 archivos.
 
@@ -57,7 +138,7 @@
 7. Crear una rutina usando búsqueda/filtro.
 8. Entrenar, terminar sesión y comprobar resumen, temporizador y navegación.
 
-**Estado:** candidata v1.22 · correcciones de revisión con validación estática; no declarar lista para producción hasta completar las pruebas pendientes, en especial push real y prueba en Safari iOS.
+**Estado:** candidata v1.23 · correcciones de revisión con validación estática; no declarar lista para producción hasta completar las pruebas pendientes, en especial push real y prueba en Safari iOS.
 
 ## Correcciones de revisión — v1.22 · correcciones de revisión
 - Añadido modo ejemplo con datos temporales en memoria; las llamadas a `save()` quedan bloqueadas durante el ejemplo y se restaura el objeto de datos original al salir.
@@ -87,3 +168,8 @@
 - Frases: se excluyen antes del sorteo las plantillas con placeholders vacíos o sin valor.
 - Ficha de alimento: las porciones domésticas aparecen antes de la opción «100 g».
 - Ficha de ejercicio: el descanso especial del Crunch en polea se ajusta desde el texto original a 1:00 antes de formatear min:seg.
+
+
+## v1.23 — paquete de correcciones
+
+Incluye los ajustes de interfaz y navegación, porciones domésticas, seguridad de objetivos manuales, glosario, metadatos de versión y áreas seguras descritos en la entrega. Pendiente de pruebas funcionales en iPhone y verificación de cada flujo antes de publicar.

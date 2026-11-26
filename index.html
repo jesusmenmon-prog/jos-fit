@@ -217,6 +217,15 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 
 .glossary-help{display:inline-grid;place-items:center;width:19px;height:19px;margin-left:4px;border:1px solid var(--blue);border-radius:50%;background:transparent;color:var(--blue);font-size:12px;font-weight:800;line-height:1;vertical-align:middle}
 #josExampleBanner .btn{background:#168cff;color:#fff;border:0}
+
+/* JOS Fit v1.23: repintado, contraste y áreas seguras */
+#josSplash .jos-splash-loader{width:46px;height:4px;margin:22px auto 0;border-radius:9px;background:#263244;overflow:hidden}
+#josSplash .jos-splash-loader i{display:block;width:40%;height:100%;background:#168cff;border-radius:9px;animation:josLoad 1s ease-in-out infinite alternate}
+@keyframes josLoad{from{transform:translateX(0)}to{transform:translateX(150%)}}
+#onboardingLayer .sheet,#onboardingLayer .modal,.onboarding-dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain}
+#restEditorModal{color:#f5f7fb!important}
+.toast,#toast{bottom:calc(112px + env(safe-area-inset-bottom))!important}
+.danger-disclosure{margin-top:18px;border:1px solid #713b42;border-radius:14px;padding:10px}
 </style>
 </head>
 <body>
@@ -361,7 +370,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 <div id="v113Strength"></div>
 <div id="v113SuppProfile"></div>
 <div class="card" style="margin-top:12px"><button class="btn secondary block" onclick="reopenTutorial()">Ver tutorial</button></div>
-<div class="footnote">JOS Fit PWA v1.20 · Navegación estable, sesión y correcciones.</div>
+<div class="footnote">JOS Fit PWA v1.23 · Navegación estable, sesión y correcciones.</div>
 </section>
 </main>
 <div class="session-bar hide" id="sessionBar"><div class="sb-row"><div onclick="go('training')" style="flex:1"><span class="tiny">SESIÓN EN CURSO</span> <strong id="barSession">00:00</strong></div><button aria-label="Contraer o expandir" class="btn ghost small" onclick="toggleSessionBar()">▾</button></div><div class="rest-banner hide" id="restBanner"><div><div class="tiny" id="restLabel">DESCANSO</div><strong id="restTimer" onclick="editRestTime()" title="Toca para ajustar el tiempo">01:30</strong></div><div class="actions" style="margin:0"><button class="btn secondary small" onclick="adjustRest(-15)">−15s</button><button class="btn secondary small" onclick="adjustRest(15)">+15s</button><button class="btn small" onclick="stopRest()">Omitir</button></div></div></div>
@@ -503,7 +512,7 @@ function save(options={}){
 function currentDay(){if(!data.days[today()])data.days[today()]={meals:[],check:null};return data.days[today()]}
 function totals(meals){return meals.reduce((a,m)=>({k:a.k+num(m.kcal),p:a.p+num(m.p),c:a.c+num(m.c),f:a.f+num(m.f)}),{k:0,p:0,c:0,f:0})}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});renderAll()}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});renderAll();const page=document.getElementById(id);if(page){page.style.visibility='hidden';void page.offsetHeight;page.style.visibility='';page.style.transform='translateZ(0)';requestAnimationFrame(()=>{void page.offsetHeight;page.style.transform=''});}}
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 // Escape se gestiona una sola vez con el administrador de hojas apiladas.
 
@@ -638,7 +647,7 @@ function renderWeeklyReport(){
   const maxBar=Math.max(...days.map(d=>d.targets.cal),...days.map(d=>d.k),1);
   const chart=days.map(d=>`<div class="week-day"><div class="week-day-bar" title="${d.k?Math.round(d.k)+' kcal / meta '+d.targets.cal+' kcal':'Sin registro'}" style="height:${Math.max(3,d.k/maxBar*82)}px;opacity:${d.k?1:.22}"></div><small>${['D','L','M','M','J','V','S'][new Date(d.date+'T12:00:00').getDay()]}</small></div>`).join('');
   const avgTarget=Math.round(days.reduce((sum,d)=>sum+d.targets.cal,0)/days.length);
-  el.innerHTML=`<div class="measurement-grid"><div class="measurement"><small>Variación peso vs. semana anterior</small><strong>${weightDiff===null?'—':`${weightDiff>0?'+':''}${weightDiff.toFixed(2)} kg`}</strong><small>${currentAvg!==null&&previousAvg!==null?'Promedio 7d contra 7d anteriores':'Se necesitan pesajes en ambos periodos'}</small></div><div class="measurement"><small>Sesiones completadas</small><strong>${sessions}</strong><small>Últimos 7 días</small></div><div class="measurement"><small>Adherencia calórica</small><strong>${calAdh===null?'—':calAdh+'%'}</strong><small>${logged.length} día(s) con alimentos registrados</small></div><div class="measurement"><small>Objetivo de proteína</small><strong>${proteinAdh===null?'—':proteinAdh+'%'}</strong><small>Días que alcanzaron ≥85% de la meta</small></div></div><div class="section-title" style="margin:17px 0 5px"><h2>Calorías registradas por día</h2><span class="hint">Meta media ${avgTarget.toLocaleString('es-MX')} kcal · rango ±10%</span></div><div class="week-bars">${chart}</div><p class="tiny" style="margin:8px 0 0">Un día cuenta dentro del rango cuando queda entre 90% y 110% de su meta. El ajuste de fútbol se redistribuye en el presupuesto semanal; un día sin datos no se considera incumplimiento.</p>`;
+  el.innerHTML=`<div class="measurement-grid"><div class="measurement"><small>Variación peso vs. semana anterior</small><strong>${weightDiff===null?'—':`${weightDiff>0?'+':''}${weightDiff.toFixed(2)} kg`}</strong><small>${currentAvg!==null&&previousAvg!==null?'Promedio 7d contra 7d anteriores':'Se necesitan pesajes en ambos periodos'}</small></div><div class="measurement"><small>Sesiones completadas</small><strong>${sessions}</strong><small>Últimos 7 días</small></div><div class="measurement"><small>Adherencia calórica</small><strong>${calAdh===null?'—':calAdh+'%'}</strong><small>${logged.length} ${logged.length===1?'día':'días'} con alimentos registrados</small></div><div class="measurement"><small>Objetivo de proteína</small><strong>${proteinAdh===null?'—':proteinAdh+'%'}</strong><small>Días que alcanzaron ≥85% de la meta</small></div></div><div class="section-title" style="margin:17px 0 5px"><h2>Calorías registradas por día</h2><span class="hint">Meta media ${avgTarget.toLocaleString('es-MX')} kcal · rango ±10%</span></div><div class="week-bars">${chart}</div><p class="tiny" style="margin:8px 0 0">Un día cuenta dentro del rango cuando queda entre 90% y 110% de su meta. El ajuste de fútbol se redistribuye en el presupuesto semanal; un día sin datos no se considera incumplimiento.</p>`;
 }
 function getWorkoutExerciseVolume(workout,name){
   const ex=(workout.exercises||[]).find(x=>(x.name||x.exercise)===name);if(!ex)return null;
@@ -1210,7 +1219,7 @@ function renderFoodGroups(box,groups,note){
       const row=document.createElement('div');row.className='food-result-row';
       const main=document.createElement('button');main.className='food-result-main';main.type='button';
       const left=document.createElement('span'),name=document.createElement('strong'),detail=document.createElement('small'),right=document.createElement('strong');
-      name.textContent=product.name;
+      name.textContent=product.name;const commonFood=/huevo|tortilla/i.test((document.getElementById('foodSearch')?.value||''))&&/genérico|generico/i.test(product.name+' '+(product.state||''));if(commonFood)name.textContent+=' · sugerido';
       const label=foodKind(product)==='generic'?`Genérico · ${product.state||'estado no especificado'} · ${foodSourceLabel(product)}`:foodKind(product)==='commercial'?(product.brand||'Marca'):'Creado por ti';
       const warning=product.quality==='analizado_con_desviacion_energetica'?' · revisar energía': '';const review=product.review?' · Revisa etiqueta':'';
       const fibreText=product.fiber!==null&&product.fiber!==undefined?` · ${product.fiberType==='dietaria_total'?'Fibra dietaria':'Fibra'} ${fmt(product.fiber)} g`:'';
@@ -1518,7 +1527,7 @@ function renderProfile(){
   document.getElementById('profileGoalWeight').value=p.goalWeight??'';
   document.getElementById('routineWake').value=p.wakeTime||'06:30';
   document.getElementById('routineSleep').value=p.bedTime||'23:00';
-  document.getElementById('routineWorkStart').value=p.workStart||'08:00';
+  document.getElementById('routineWorkStart').value=p.workStart||'';
   document.getElementById('routineWorkEnd').value=p.workEnd||'17:00';
   document.getElementById('routineTrainingTime').value=p.trainingTime||'18:30';
   const daybox=document.getElementById('trainingDayChecks');
@@ -1548,6 +1557,7 @@ function updateTargetSourceNote(){const el=document.getElementById('targetSource
 function saveTargetsOnly(){
   const cal=num(document.getElementById('goalCalories').value),protein=num(document.getElementById('goalProtein').value),steps=num(document.getElementById('goalSteps').value),sleep=num(document.getElementById('goalSleep').value);
   if(cal<=0||protein<=0){toast('Calorías y proteína deben ser mayores a cero');return}
+  const e=estimateEnergy(getProfileInputs()),basal=e?.bmr||null,maintenance=e?.maintenance||null;const aggressive=(basal&&cal<basal)||(maintenance&&cal<maintenance*.8);if(aggressive){const msg=`Tus objetivos son bajos para tus referencias. Basal estimado: ${basal?Math.round(basal):'no disponible'} kcal; mantenimiento estimado: ${maintenance?Math.round(maintenance):'no disponible'} kcal. ¿Quieres guardar de todos modos?`;if(!confirm(msg))return;}
   data.profile.calories=cal;data.profile.protein=protein;data.profile.steps=steps||9000;data.profile.sleep=sleep||7.5;data.profile.targetSource='manual';data.profile.targetUpdatedAt=new Date().toISOString();updateTargetSourceNote();save();toast('Objetivos manuales actualizados');
 }
 function applyEnergyTargets(){
@@ -2075,7 +2085,8 @@ function closeTutorial(completed=false){if(completed){data.profile.tutorialVersi
 // ---- JOS Fit v1.17 · Glosario y árbol de recomendación ----
 const GLOSSARY={
  'RIR (repeticiones en reserva)':'Cuántas repeticiones adicionales estimas que podrías completar con técnica aceptable al terminar una serie. RIR 2 significa que quedarían aproximadamente dos.',
- 'RPE':'Escala subjetiva de esfuerzo. En fuerza suele relacionarse con RIR: RPE 10 equivale aproximadamente a 0 RIR; RPE 8, a unas 2 repeticiones en reserva.',
+ 'NEAT (actividad no asociada al ejercicio)':'Energía que gastas en actividades cotidianas fuera del entrenamiento formal: caminar, subir escaleras, tareas y movimiento diario.',
+  'RPE':'Escala subjetiva de esfuerzo. En fuerza suele relacionarse con RIR: RPE 10 equivale aproximadamente a 0 RIR; RPE 8, a unas 2 repeticiones en reserva.',
  '1RM estimado':'Predicción de la carga máxima para una repetición basada en una serie submáxima. Es una estimación, no una prueba directa ni una obligación de entrenar al máximo.',
  'Volumen externo':'Carga acumulada calculada como kg × repeticiones. Sirve para comparar tu propio registro en ejercicios con carga externa, pero no equivale por sí solo al estímulo muscular.',
  'Serie efectiva':'Serie de trabajo suficientemente exigente y realizada con técnica válida. La cercanía al fallo, el rango de movimiento y el ejercicio importan; no toda serie cuenta igual.',
@@ -2349,7 +2360,7 @@ recommendTraining=function recommendTraining(d){
 }
 
 // --- Sueño: horario, check-in y autorregulación a partir de la fuente del usuario.
-function sleepTargetHours(){const p=data.profile;return p.goalMode==='loss'||num(p.recommendedSessions)>=5||(p.trainingDays||[]).length>=5||p.sleepGoal==='duration'?8:7.5}
+function sleepTargetHours(){const p=data.profile;const declared=num(p.sleep||p.averageSleep);return declared>0?declared:7}
 function sleepWindow(){
   const wake=timeToMin(data.profile.wakeTime||'06:30');if(wake===null)return null;
   const target=sleepTargetHours(),ideal=(wake-target*60-15+1440*3)%1440,start=(ideal-15+1440)%1440,end=(ideal+15)%1440,wind=(start-45+1440)%1440;
@@ -2487,7 +2498,7 @@ function renderFoodGroups(box,groups,note){
       const row=document.createElement('div');row.className='food-result-row';
       const main=document.createElement('button');main.className='food-result-main';main.type='button';
       const left=document.createElement('span'),name=document.createElement('strong'),detail=document.createElement('small'),right=document.createElement('strong');
-      name.textContent=product.name;const generic=foodKind(product)==='generic';
+      name.textContent=product.name;const commonFood=/huevo|tortilla/i.test((document.getElementById('foodSearch')?.value||''))&&/genérico|generico/i.test(product.name+' '+(product.state||''));if(commonFood)name.textContent+=' · sugerido';const generic=foodKind(product)==='generic';
       detail.textContent=(generic?`Genérico · ${product.state||'estado no especificado'}`:foodKind(product)==='commercial'?(product.brand||'Producto de marca'):'Creado por ti')+' · por 100 g';
       left.append(name,detail);right.textContent=`${Math.round(num(product.kcal))} kcal`;main.append(left,right);main.addEventListener('click',()=>openFoodDetail(product));row.append(main);box.append(row);
     });
@@ -2554,7 +2565,7 @@ function renderWorkoutSummary(w){
   const phrase5=prs.length?phraseFromBankV112(5,{ejercicio:prs[0].name,peso:fmt(prs[0].weight),rm:fmt(prs[0].bestE),volumen:vol,reps:prs[0].reps,anterior:'',dias:'',porcentaje:''},'record'):'';
   const compare=previous?`<div class="summary-metrics"><div class="summary-metric"><small>VOLUMEN</small><strong>${compareText(s.volume,prevStats.volume,' kg')}</strong><small>Anterior ${Math.round(prevStats.volume).toLocaleString('es-MX')} kg</small></div><div class="summary-metric"><small>DURACIÓN</small><strong>${compareText(s.durationSeconds/60,prevStats.durationSeconds/60,' min')}</strong><small>Anterior ${durText(Math.round(prevStats.durationSeconds/60))}</small></div><div class="summary-metric"><small>SERIES</small><strong>${compareText(s.effective,prevStats.effective,'')}</strong><small>Anterior ${prevStats.effective}</small></div></div>`:'<div class="empty">Todavía no existe una sesión anterior de esta división para comparar.</div>';
   const bestCompare=previous?bestSetComparisonHTML(w,previous):'';
-  return `<div class="summary-hero"><div class="eyebrow">${escapeHTML(w.split||w.name||'Entrenamiento')} · ${escapeHTML(w.date||'')}</div><h2 style="margin:7px 0 12px">${escapeHTML(phrase8)}</h2><div class="summary-metrics"><div class="summary-metric"><small>DURACIÓN</small><strong>${escapeHTML(duration)}</strong></div><div class="summary-metric"><small>VOLUMEN EXTERNO</small><strong>${vol}</strong><small>${s.bwVolume>0?'kg × reps · incluye peso corporal (estimado)':'kg × reps'}</small></div><div class="summary-metric"><small>SERIES</small><strong>${s.effective}</strong><small>${exerciseCount} ejercicios</small></div></div></div><div class="section-title"><h2>Mapa muscular</h2></div><div class="summary-muscles">${muscles}</div><div class="section-title"><h2>Volumen por ejercicio</h2></div><div class="card"><div class="summary-bars">${bars}</div><p class="footnote">El volumen externo describe kg × repeticiones; no representa por sí solo el estímulo muscular.</p></div><div class="section-title"><h2>Mejores series del día</h2></div>${bestHTML}<div class="section-title"><h2>Récords de hoy</h2><span class="hint">${prs.length} PR(s)</span></div>${phrase5?`<div class="sleep-card">${escapeHTML(phrase5)}</div>`:''}${prsHTML}<div class="section-title"><h2>Comparación con tu sesión anterior · ${escapeHTML(w.split||w.name||'')}</h2></div>${compare}${bestCompare}<div class="section-title"><h2>Notas de la sesión</h2></div><div class="card"><label class="tiny" for="sessionNotes">¿Cómo te sentiste? Energía, sueño, molestias…</label><textarea id="sessionNotes" rows="3" maxlength="2000" style="margin-top:6px" placeholder="Escribe una nota para esta sesión" oninput="saveSessionNotes(this.value)">${escapeHTML(w.notes||'')}</textarea></div><div class="actions"><button class="btn block" type="button" onclick="closeWorkoutSummary()">Listo</button></div>`;
+  return `<div class="summary-hero"><div class="eyebrow">${escapeHTML(w.split||w.name||'Entrenamiento')} · ${escapeHTML(w.date||'')}</div><h2 style="margin:7px 0 12px">${escapeHTML(phrase8)}</h2><div class="summary-metrics"><div class="summary-metric"><small>DURACIÓN</small><strong>${escapeHTML(duration)}</strong></div><div class="summary-metric"><small>VOLUMEN EXTERNO</small><strong>${vol}</strong><small>${s.bwVolume>0?'kg × reps · incluye peso corporal (estimado)':'kg × reps'}</small></div><div class="summary-metric"><small>SERIES</small><strong>${s.effective}</strong><small>${exerciseCount} ejercicios</small></div></div></div><div class="section-title"><h2>Mapa muscular</h2></div><div class="summary-muscles">${muscles}</div><div class="section-title"><h2>Volumen por ejercicio</h2></div><div class="card"><div class="summary-bars">${bars}</div><p class="footnote">El volumen externo describe kg × repeticiones; no representa por sí solo el estímulo muscular.</p></div><div class="section-title"><h2>Mejores series del día</h2></div>${bestHTML}<div class="section-title"><h2>Récords de hoy</h2><span class="hint">${prs.length} ${prs.length===1?'PR':'PRs'}</span></div>${phrase5?`<div class="sleep-card">${escapeHTML(phrase5)}</div>`:''}${prsHTML}<div class="section-title"><h2>Comparación con tu sesión anterior · ${escapeHTML(w.split||w.name||'')}</h2></div>${compare}${bestCompare}<div class="section-title"><h2>Notas de la sesión</h2></div><div class="card"><label class="tiny" for="sessionNotes">¿Cómo te sentiste? Energía, sueño, molestias…</label><textarea id="sessionNotes" rows="3" maxlength="2000" style="margin-top:6px" placeholder="Escribe una nota para esta sesión" oninput="saveSessionNotes(this.value)">${escapeHTML(w.notes||'')}</textarea></div><div class="actions"><button class="btn block" type="button" onclick="closeWorkoutSummary()">Listo</button></div>`;
 }
 function openWorkoutSummary(w){if(!w)return;summaryRef=w;document.getElementById('workoutSummaryTitle').textContent=`${w.split||w.name||'Entrenamiento'} · Resumen`;document.getElementById('workoutSummaryContent').innerHTML=renderWorkoutSummary(w);openSheet('workoutSummaryModal')}
 function openWorkoutSummaryByIndex(index){const w=data.workouts[index];if(w)openWorkoutSummary(w)}
@@ -2584,9 +2595,9 @@ renderExerciseDetailHTML=function renderExerciseDetailHTML(name){
 }
 
 // --- Auto tutorial once after onboarding; existing users are not interrupted.
-if(hasSavedProfileRecord&&data.profile.onboardingComplete&&data.profile.tutorialSeen===undefined){data.profile.tutorialSeen=true;data.profile.tutorialVersion='1.22';save({render:false});}
+if(hasSavedProfileRecord&&data.profile.onboardingComplete&&data.profile.tutorialSeen===undefined){data.profile.tutorialSeen=true;data.profile.tutorialVersion='1.23';save({render:false});}
 function reopenTutorial(){openTutorial()}
-function closeTutorial(completed=false){data.profile.tutorialSeen=true;data.profile.autoTutorialPending=false;data.profile.tutorialVersion='1.22';save({render:false});closeSheet('tutorialModal')}
+function closeTutorial(completed=false){data.profile.tutorialSeen=true;data.profile.autoTutorialPending=false;data.profile.tutorialVersion='1.23';save({render:false});closeSheet('tutorialModal')}
 
 // --- Sheet manager knows about the two new stacked sheets.
 const _closeTopSheet_v111=closeTopSheet;
@@ -2611,7 +2622,7 @@ function renderInitial(){
   if(active){startSessionClock();resumeRest()}
   renderAll();updateFoodPortion();dailyOpenNotice();
   if(!data.profile.onboardingComplete&&!data.profile.onboardingDismissed)startOnboarding();
-  if(data.profile.onboardingComplete&&!data.profile.tutorialSeen&&data.profile.tutorialVersion!=='1.22'&&data.profile.autoTutorialPending){requestAnimationFrame(()=>openTutorial());}
+  if(data.profile.onboardingComplete&&!data.profile.tutorialSeen&&data.profile.tutorialVersion!=='1.23'&&data.profile.autoTutorialPending){requestAnimationFrame(()=>openTutorial());}
 }
 
 
@@ -2686,7 +2697,7 @@ getActivityBreakdown=function(){const base=_getActivityBreakdownV113();if(!base)
 function activeDayV113(date){const gym=data.workouts.some(w=>w.date===date&&statsForWorkout(w).effective>0);const sport=getSportsForDate(date).length>0||!!(getCheckForDate(date)?.sportStatus==='yes'||getCheckForDate(date)?.football==='yes');return gym||sport;}
 function streakStatsV113(){let current=0,gap=0,best=0,run=0;const allDates=[...data.workouts.map(w=>w.date),...Object.keys(data.days||{}),...data.checks.map(c=>c.date)].filter(Boolean).sort();const start=allDates[0]||today();const total=Math.min(1500,Math.max(1,Math.floor((new Date(`${today()}T12:00:00`)-new Date(`${start}T12:00:00`))/86400000)+1));for(let i=total-1;i>=0;i--){const d=dateOffset(i);if(activeDayV113(d)){run++;gap=0;best=Math.max(best,run);}else{gap++;if(gap>=3)run=0;}}let cursor=0;for(let i=0;i<total;i++){const d=dateOffset(total-1-i);if(activeDayV113(d)){current++;cursor=0;}else{cursor++;if(cursor>=3)current=0;}}const previousBest=num(data.profile.bestStreak);data.profile.bestStreak=Math.max(previousBest,best);if(data.profile.bestStreak>previousBest)save({render:false});return {current,best:data.profile.bestStreak};}
 function renderStreakCard(){const s=streakStatsV113(),safePhrases=V113_STREAK_PHRASES.filter(x=>!/(si faltas|fallaste|falló|vuelve a cero|falta una sesión|racha está en riesgo|no rompas|hoy toca entrenar|mañana cuesta el doble)/i.test(x)&&(!/\d/.test(x)||/\{(?:racha|dias|mejor|semanas)\}/.test(x))),phrase=(safePhrases[Math.max(0,s.current-1)%Math.max(1,safePhrases.length)]||'La constancia no se ve en un día, se ve en un mes. Sigue.').replaceAll('{racha}',String(s.current)).replaceAll('{mejor}',String(s.best)).replaceAll('{dias}',String(s.current)).replaceAll('{semanas}',String(Math.floor(s.current/7)));const el=document.getElementById('v113Streak');if(el)el.innerHTML=`<div class="section-title"><h2>Tu racha</h2><span class="badge blue">Individual</span></div><div class="card"><div class="row"><div><div class="metric"><span>${s.current}</span>&nbsp;<small>${s.current===1?'día activo':'días activos'}</small></div><div class="tiny">Mejor racha · ${s.best} ${s.best===1?'día':'días'}</div></div><div style="font-size:30px">🔥</div></div><p class="tiny">${s.current>0?escapeHTML(phrase):'Tu primer día: registra tu primer entreno para empezar tu racha.'}</p></div>`;}
-const V113_STREAK_PHRASES=['3 días seguidos entrenando. La racha no se cuida sola.','Llevas 4 de 5 sesiones esta semana. Una más y semana perfecta.','Ayer fallaste el check-in. Hoy se recupera, no se lamenta.','Tu racha de entreno ya suma {racha}. Impresionante.','Una semana completa sin faltar. Eso es disciplina.','La racha está en riesgo: hoy toca entrenar.','Llevas {semanas} registrando tu comida sin fallar.','10 entrenos este mes. Vas por buen camino.','La constancia no se ve en un día, se ve en un mes. Sigue.','Hoy completas 5 días seguidos. No pares ahora.','Tu mejor racha fue de {mejor}. ¿La superamos?','Falta una sesión para cerrar la semana perfecta.','Cada día que registras es un día que cuenta.','La racha de check-ins llegó a {racha}. Que no se rompa.','Ayer no entrenaste, pero hoy sí. Eso es constancia.','2 semanas seguidas sin faltar al gym. Respeto.','La disciplina es hacer esto aunque no tengas ganas.','Llevas {dias} en racha. El hábito ya es tuyo.','Hoy es el día que mantiene la racha viva.','Si faltas hoy, la racha vuelve a cero. Tú decides.','Semana perfecta a una sesión de distancia.','Tu racha de proteína ya es de {racha}.','Nadie ve las mañanas que te pesas. Pero cuentan.','30 días entrenando este año. Vas por buen camino.','La racha no pide permiso, pide constancia.','Hoy sumas un día más. Así se construye.','¿Te acuerdas cuando 2 días seguidos era mucho? Mira ahora.','La semana pasada cerraste 5 de 5. ¿Repetimos?','Un día a la vez. Hoy toca.','Tu constancia es tu mejor PR.','Llevas {racha} sin faltar un check-in. Sigue.','La racha se cuida entrenando, no pensándolo.','Hoy es día {dias} de tu racha. Que sean muchos más.','Si hoy no entrenas, mañana cuesta el doble.','La semana va en {sesiones} de {total}. Cierra fuerte.','Cada sesión suma. Cada registro suma. Todo suma.','Tu racha más larga fue de {mejor}. Vamos por más.','No rompas la cadena. Hoy toca.','La constancia es aburrida hasta que ves los resultados.','Un mes de racha. Eso ya es un estilo de vida.'];
+const V113_STREAK_PHRASES=['3 días seguidos entrenando. La racha no se cuida sola.','Llevas 4 de 5 sesiones esta semana. Una más y semana perfecta.','Ayer fallaste el check-in. Hoy se recupera, no se lamenta.','Tu racha de entreno ya suma {racha} {rachaTexto}.','Una semana completa sin faltar. Eso es disciplina.','La racha está en riesgo: hoy toca entrenar.','Llevas {semanas} registrando tu comida sin fallar.','10 entrenos este mes. Vas por buen camino.','La constancia no se ve en un día, se ve en un mes. Sigue.','Hoy completas 5 días seguidos. No pares ahora.','Tu mejor racha fue de {mejor}. ¿La superamos?','Falta una sesión para cerrar la semana perfecta.','Cada día que registras es un día que cuenta.','La racha de check-ins llegó a {racha}. Que no se rompa.','Ayer no entrenaste, pero hoy sí. Eso es constancia.','2 semanas seguidas sin faltar al gym. Respeto.','La disciplina es hacer esto aunque no tengas ganas.','Llevas {dias} en racha. El hábito ya es tuyo.','Hoy es el día que mantiene la racha viva.','Si faltas hoy, la racha vuelve a cero. Tú decides.','Semana perfecta a una sesión de distancia.','Tu racha de proteína ya es de {racha}.','Nadie ve las mañanas que te pesas. Pero cuentan.','30 días entrenando este año. Vas por buen camino.','La racha no pide permiso, pide constancia.','Hoy sumas un día más. Así se construye.','¿Te acuerdas cuando 2 días seguidos era mucho? Mira ahora.','La semana pasada cerraste 5 de 5. ¿Repetimos?','Un día a la vez. Hoy toca.','Tu constancia es tu mejor PR.','Llevas {racha} sin faltar un check-in. Sigue.','La racha se cuida entrenando, no pensándolo.','Hoy es día {dias} de tu racha. Que sean muchos más.','Si hoy no entrenas, mañana cuesta el doble.','La semana va en {sesiones} de {total}. Cierra fuerte.','Cada sesión suma. Cada registro suma. Todo suma.','Tu racha más larga fue de {mejor}. Vamos por más.','No rompas la cadena. Hoy toca.','La constancia es aburrida hasta que ves los resultados.','Un mes de racha. Eso ya es un estilo de vida.'];
 function bestLiftData(){const names=['Press inclinado con mancuernas','Sentadilla Smith','Peso muerto rumano'],out={};names.forEach(name=>{let best=0;for(const w of data.workouts){for(const ex of (w.exercises||[])){if((ex.name||ex.exercise)!==name)continue;for(const set of ex.sets||[]){if(set.done&&set.type!=='warmup'&&num(set.weight)>0&&num(set.reps)>0)best=Math.max(best,num(set.weight)*(1+num(set.reps)/30));}}}for(const b of data.exerciseBaselines||[]){if(b.name!==name)continue;const m=String(b.sets||'').match(/([\d.]+)\s*kg\s*·\s*([\d/]+)/i);if(m){const reps=m[2].split('/').map(Number).filter(Boolean);best=Math.max(best,Number(m[1])*(1+Math.max(1,...reps)/30));}}if(best)out[name]=best;});return out;}
 const LEVELS_V113=[{name:'El Nuevo',min:0,max:2.5},{name:'El Constante',min:2.5,max:3.5},{name:'El Fuerte del Barrio',min:3.5,max:4.5},{name:'El Mamado',min:4.5,max:5.5},{name:'El Monstruo',min:5.5,max:6.5},{name:'Leyenda del Gym',min:6.5,max:Infinity}];
 function strengthLevelV113(){const lifts=bestLiftData(),entries=Object.entries(lifts),weight=Math.max(30,latestWeight()||num(data.profile.weight)||70),sum=entries.reduce((s,x)=>s+x[1],0),ratio=sum/weight,level=LEVELS_V113.slice().reverse().find(x=>ratio>=x.min)||LEVELS_V113[0],next=LEVELS_V113[LEVELS_V113.findIndex(x=>x.name===level.name)+1];return {lifts,missing:['Press inclinado con mancuernas','Sentadilla Smith','Peso muerto rumano'].filter(n=>!lifts[n]),count:entries.length,sum,weight,ratio,level,next,needed:next&&Number.isFinite(next.min)?Math.max(0,next.min*weight-sum):0,progress:next?Math.max(0,Math.min(100,(ratio-level.min)/(next.min-level.min)*100)):100};}
@@ -3016,7 +3027,7 @@ function renderFoodQuickAccess(){
     frequent.forEach(product=>{
       const button=document.createElement('button');button.type='button';button.className='food-frequent-chip';
       const name=document.createElement('strong'),detail=document.createElement('small');
-      name.textContent=product.name;detail.textContent=`${Math.round(num(product.kcal))} kcal / 100 g`;
+      name.textContent=product.name;const commonFood=/huevo|tortilla/i.test((document.getElementById('foodSearch')?.value||''))&&/genérico|generico/i.test(product.name+' '+(product.state||''));if(commonFood)name.textContent+=' · sugerido';detail.textContent=`${Math.round(num(product.kcal))} kcal / 100 g`;
       button.append(name,detail);button.addEventListener('click',()=>openFoodDetail(product));row.append(button);
     });
     el.append(row);
@@ -3030,15 +3041,14 @@ function renderFoodQuickAccess(){
     const row=document.createElement('div');row.className='food-recent-meal';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=`${g.type} · ${new Date(g.date+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'short'})}`;small.textContent=`${g.items.length} alimentos · ${Math.round(g.kcal).toLocaleString('es-MX')} kcal`;left.append(strong,small);const btn=document.createElement('button');btn.className='btn secondary small';btn.textContent='Repetir';btn.addEventListener('click',()=>repeatMeal(g.date,g.type));row.append(left,btn);el.append(row);
   });}
 }
-function renderFoodDetail(p,grams=null){grams=Number(grams)>0?Number(grams):(num(p?.portions?.[0]?.grams)||100);
-  const d=foodDetailsData(p),portion=Math.max(1,num(grams)||100),mealOptions=['Desayuno','Comida','Cena','Snack'],mealDefault='Comida';
-  return `<div class="food-detail-quick">
-    <div class="tiny">${escapeHTML(d.kind==='generic'?`Genérico · ${d.state}`:d.brand||(d.kind==='commercial'?'Producto comercial':'Alimento guardado'))} · valores por 100 g</div>
-    <div class="field"><label>Comida</label><select id="foodDetailMeal" onchange="updateFoodDetailActionV117()">${mealOptions.map(x=>`<option ${x===mealDefault?'selected':''}>${x}</option>`).join('')}</select></div>
-    <div class="field"><label>Cantidad (g)</label><input id="foodDetailGrams" type="number" min="1" max="5000" step="1" value="${portion}" oninput="updateFoodDetailTotals()"></div>
-    <div class="quick-summary" id="foodDetailTotals"></div>
-    <button id="foodDetailAddButton" class="btn" type="button" onclick="addFoodFromDetail()">Agregar a ${mealDefault}</button>
-  </div>`;
+function renderFoodDetail(p,grams=null){
+  const d=foodDetailsData(p),portions=[...(d.portions||[]),{label:'100 g',grams:100}],first=num(d.portions?.[0]?.grams)||100;
+  const portion=Math.max(1,num(grams)||first),mealOptions=['Desayuno','Comida','Cena','Snack'],mealDefault='Comida';
+  return `<div class="food-detail-quick"><div class="tiny">${escapeHTML(d.kind==='generic'?`Genérico · ${d.state}`:d.brand||(d.kind==='commercial'?'Producto comercial':'Alimento guardado'))} · valores por 100 g</div>
+  <div class="field"><label>Porción doméstica</label><select id="foodDetailPortion" onchange="applyFoodDetailPortion()">${portions.map(x=>`<option value="${num(x.grams)}" ${Number(x.grams)===portion?'selected':''}>${escapeHTML(x.label)} · ${num(x.grams)} g</option>`).join('')}</select></div>
+  <div class="field"><label>Comida</label><select id="foodDetailMeal" onchange="updateFoodDetailActionV117()">${mealOptions.map(x=>`<option ${x===mealDefault?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="field"><label>Cantidad (g)</label><input id="foodDetailGrams" type="number" min="1" max="5000" step="1" value="${portion}" oninput="updateFoodDetailTotals()"></div>
+  <div class="quick-summary" id="foodDetailTotals"></div><button id="foodDetailAddButton" class="btn" type="button" onclick="addFoodFromDetail()">Agregar a ${mealDefault}</button></div>`;
 }
 function updateFoodDetailActionV117(){
   const meal=document.getElementById('foodDetailMeal')?.value||'Comida';
@@ -3086,7 +3096,7 @@ renderAll=function renderAll(){
   // Fast, non-blocking brand splash.
   const splash=document.createElement('div');
   splash.id='josSplash';
-  splash.innerHTML='<div class="jos-splash-mark">JOS <span>FIT</span></div><div class="jos-splash-caption">TU PROGRESO, A TU RITMO</div>';
+  splash.innerHTML='<div class="jos-splash-mark">JOS <span>FIT</span></div><div class="jos-splash-caption">TU PROGRESO, A TU RITMO</div><div class="jos-splash-loader" aria-label="Cargando"><i></i></div>';
   document.body.appendChild(splash);
   const hideSplash=()=>{splash.classList.add('done');setTimeout(()=>splash.remove(),450)};
   window.addEventListener('load',()=>setTimeout(hideSplash,80),{once:true});
@@ -3120,7 +3130,7 @@ renderAll=function renderAll(){
     // Time fields get 30-minute shortcuts plus an exact-time input.
     root.querySelectorAll('input[type="time"][data-ob-key]').forEach(inp=>{
       const wrap=document.createElement('div');wrap.className='ob-time-shortcuts';
-      const key=inp.dataset.obKey;let vals=['05:30','06:00','06:30','07:00','07:30','08:00','08:30','09:00'];if(key==='bedTime')vals=['20:00','20:30','21:00','21:30','22:00','22:30','23:00','23:30'];if(key==='breakfastTime')vals=vals.filter(v=>Number(v.slice(0,2))<12);
+      const key=inp.dataset.obKey;let vals=['06:00','06:30','07:00','07:30','08:00','08:30','09:00','09:30'];if(key==='bedTime')vals=['21:00','21:30','22:00','22:30','23:00','23:30'];if(key==='trainingTime')vals=['05:30','06:30','07:30','08:30','17:00','18:00','19:00','20:00'];if(key==='workEnd')vals=['16:00','17:00','18:00','19:00','20:00'];if(key==='breakfastTime')vals=['06:00','07:00','08:00','09:00','10:00'];if(key==='lunchTime')vals=['12:00','13:00','14:00','15:00'];if(key==='dinnerTime')vals=['18:00','19:00','20:00','21:00'];
       vals.forEach(v=>{
         const b=document.createElement('button');b.type='button';b.className='ob-time-chip';b.textContent=v;
         b.addEventListener('click',()=>{inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));wrap.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});
@@ -3165,7 +3175,7 @@ renderAll=function renderAll(){
   completeOnboarding=function(){
     _completeOnboarding_v119();
     data.profile.onboardingComplete=true;
-    data.profile.tutorialVersion='1.22';
+    data.profile.tutorialVersion='1.23';
     data.profile.tutorialSeen=false;
     data.profile.autoTutorialPending=true;
     save({render:false});
@@ -3173,7 +3183,7 @@ renderAll=function renderAll(){
   };
   const _closeTutorial_v119=closeTutorial;
   closeTutorial=function(completed=false){
-    data.profile.tutorialSeen=true;data.profile.autoTutorialPending=false;data.profile.tutorialVersion='1.22';
+    data.profile.tutorialSeen=true;data.profile.autoTutorialPending=false;data.profile.tutorialVersion='1.23';
     save({render:false});closeSheet('tutorialModal');
   };
 
@@ -3194,7 +3204,7 @@ renderAll=function renderAll(){
     let seconds=Math.max(15,Math.min(300,Math.round(restRemaining/5)*5));
     const modal=document.createElement('div');modal.id='josRestPicker';modal.className='modal-backdrop open';
     modal.style.cssText='position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;background:rgba(0,0,0,.48)';
-    modal.innerHTML=`<div style="width:100%;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--panel,var(--card,#fff));color:var(--text,inherit)"><div style="font-weight:800;font-size:18px">Editar descanso</div><div style="color:var(--muted,#888);font-size:13px;margin-top:4px">Ajusta en intervalos de 5 segundos</div><div class="rest-wheel"><button type="button" id="restMinus">−</button><div class="rest-value" id="restValue"></div><button type="button" id="restPlus">+</button></div><input id="restRange" type="range" min="15" max="300" step="5" style="width:100%;accent-color:#168cff" aria-label="Duración del descanso"><button type="button" id="restDone" class="btn" style="width:100%">Listo</button></div>`;
+    modal.innerHTML=`<div style="width:100%;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#12151c;color:#f5f7fb"><div style="font-weight:800;font-size:18px">Editar descanso</div><div style="color:#aab3c2;font-size:13px;margin-top:4px">Ajusta en intervalos de 5 segundos</div><div class="rest-wheel"><button type="button" id="restMinus">−</button><div class="rest-value" id="restValue"></div><button type="button" id="restPlus">+</button></div><input id="restRange" type="range" min="15" max="300" step="5" style="width:100%;accent-color:#168cff" aria-label="Duración del descanso"><button type="button" id="restDone" class="btn" style="width:100%">Listo</button></div>`;
     document.body.appendChild(modal);
     const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
     const update=()=>{modal.querySelector('#restValue').textContent=fmt(seconds);modal.querySelector('#restRange').value=seconds};
@@ -3229,7 +3239,7 @@ function filterCustomRoutineExercises(){const q=(document.getElementById('custom
 function markBackupReminder(){const n=new Date();localStorage.setItem('josfit_last_backup_reminder',n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'))}
 function openLocalInfo(){openSheet('localInfoModal')}
 function maybeShowBackupReminder(){const box=document.getElementById('backupReminder');if(!box)return;const key='josfit_last_backup_reminder',last=localStorage.getItem(key),now=new Date(),month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');if(last!==month){box.innerHTML='<strong>Respaldo mensual recomendado</strong><p>Exporta una copia para conservar tus datos si cambias de dispositivo.</p><button class="btn secondary small" type="button" onclick="exportData();markBackupReminder()">Exportar ahora</button>'}}
-function openGlossaryTerm(term){openGlossary();setTimeout(()=>{const el=[...document.querySelectorAll('#glossaryContent *')].find(x=>x.textContent?.toLowerCase().includes(term.toLowerCase()));el?.scrollIntoView({behavior:'smooth',block:'center'})},80)}
+function openGlossaryTerm(term){openGlossary();setTimeout(()=>{const rows=[...document.querySelectorAll('#glossaryContent details')],el=rows.find(x=>x.querySelector('summary')?.textContent.toLowerCase().includes(term.toLowerCase()));if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});}},100)}
 
 
 let josExampleMode=false,josRealData=null;const _storageSetItem=Storage.prototype.setItem,_storageRemoveItem=Storage.prototype.removeItem;Storage.prototype.setItem=function(k,v){if(josExampleMode)return;return _storageSetItem.call(this,k,v)};Storage.prototype.removeItem=function(k){if(josExampleMode)return;return _storageRemoveItem.call(this,k)};
@@ -3240,7 +3250,7 @@ function exitExampleMode(){if(!josExampleMode)return;data=josRealData;josRealDat
 const _saveV122=save;save=function(options={}){if(josExampleMode){if(options.render!==false)renderAll();return}return _saveV122(options)}
 function addExampleModeButton(){const home=document.getElementById('home');if(!home||document.getElementById('josExampleBtn'))return;const b=document.createElement('button');b.id='josExampleBtn';b.className='btn secondary small';b.textContent='Ver ejemplo';b.onclick=enterExampleMode;home.querySelector('.heading')?.insertAdjacentElement('afterend',b)}
 function addGlossaryHelpButtons(){const terms=['RIR','RPE','1RM','Push','Pull','Legs','Upper / Lower','Mifflin–St Jeor','NEAT','e1RM'];document.querySelectorAll('label,h2,h3,.hint,.tiny,p,small').forEach(el=>{if(el.dataset.glossaryDone||el.closest('button'))return;const term=terms.find(t=>(el.textContent||'').toLowerCase().includes(t.toLowerCase()));if(!term)return;el.dataset.glossaryDone='1';const b=document.createElement('button');b.type='button';b.className='glossary-help';b.textContent='?';b.title='Ayuda: '+term;b.onclick=()=>openGlossaryTerm(term);el.append(' ',b)})}
-function updateRestLayout(){const visible=!!document.querySelector('.rest-banner:not(.hide),#restBanner:not(.hide)');document.querySelectorAll('.page.active').forEach(el=>el.style.paddingBottom=visible?'calc(160px + env(safe-area-inset-bottom))':'')}
+function updateRestLayout(){const visible=!!document.querySelector('.rest-banner:not(.hide),#restBanner:not(.hide)');document.querySelectorAll('.page').forEach(el=>el.style.paddingBottom=visible?'calc(190px + env(safe-area-inset-bottom))':'calc(112px + env(safe-area-inset-bottom))');const t=document.getElementById('toast');if(t)t.style.bottom='calc(112px + env(safe-area-inset-bottom))'}
 const _renderAllV122=renderAll;renderAll=function(){_renderAllV122();addGlossaryHelpButtons();updateRestLayout()}
 
 initPush();
