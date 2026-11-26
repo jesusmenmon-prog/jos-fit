@@ -264,7 +264,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 <div class="row"><div class="section-title"><h2>Coach del día</h2></div><button class="btn ghost small" type="button" onclick="openGlossary()">? Glosario</button></div><span class="badge blue">JOS Fit</span></div>
 <div class="card coach-card"><div class="row" style="justify-content:flex-start"><div class="coach-mark">✦</div><div><strong>Una recomendación para hoy</strong><div class="tiny">Consejos orientativos que se ajustan a tus registros y metas estimadas.</div></div></div><p id="dailyAdvice" style="font-size:13px;margin:12px 0 0">Completa tu perfil y check-in para recibir recomendaciones.</p></div><div aria-live="polite" class="sleep-card" id="homeSleepSchedule"></div>
 <div class="card" id="v113HomeLevelCard" role="button" tabindex="0" onclick="go('profile')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('profile')}"><div class="row"><strong>Tu nivel de fuerza</strong><span class="badge blue" id="v113HomeLevel">—</span></div></div>
-</div></details>
+</details>
 <div class="footnote">JOS Fit guarda los datos localmente en este dispositivo. Exporta respaldos de seguridad periódicamente.</div>
 </section>
 <section class="page" id="training">
@@ -316,7 +316,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 </div>
 <div class="macro-grid" style="margin-top:12px"><div class="macro"><div class="macro-name">Tu porción · kcal</div><div class="macro-value" id="portionKcal">0</div></div><div class="macro"><div class="macro-name">Proteína</div><div class="macro-value" id="portionP">0 g</div></div><div class="macro"><div class="macro-name">Carbohidratos / grasa</div><div class="macro-value" id="portionCF">0 / 0 g</div></div></div>
 <div class="actions"><button class="btn block" onclick="addFood()">Guardar alimento</button><button class="btn ghost" onclick="clearFoodForm()">Limpiar</button></div>
-</div></div></details>
+</div></details></div>
 
 <div class="section-title"><h2>Registro del día</h2><span class="hint" id="nutritionDate"></span></div><div class="grid" id="nutritionMeals"><div class="empty">Todavía no hay alimentos.</div></div>
 <div class="footnote">Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO.</div><details class="disclosure"><summary>Fuente</summary><div class="disclosure-body tiny">Los alimentos genéricos provienen de la Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO. Valores por 100 g; el estado crudo/cocido se indica en cada registro. Los valores faltantes no se sustituyen por cero. Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO. CONABIO. 2023. Sistema de Información sobre Agrobiodiversidad; Bourges Rodríguez, H. G. N., Camacho Parra, M. A., Morales Guerrero, J. C. 2019. Composición de alimentos mexicanos Base de Datos Extensa. INCMNSZ.</div></details>
@@ -370,7 +370,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 <div id="v113Strength"></div>
 <div id="v113SuppProfile"></div>
 <div class="card" style="margin-top:12px"><button class="btn secondary block" onclick="reopenTutorial()">Ver tutorial</button></div>
-<div class="footnote">JOS Fit PWA v1.23.2 · Scroll a inicio al cambiar de pestaña.</div>
+<div class="footnote">JOS Fit PWA v1.23.3 · Corrección estructural de pestañas.</div>
 </section>
 </main>
 <div class="session-bar hide" id="sessionBar"><div class="sb-row"><div onclick="go('training')" style="flex:1"><span class="tiny">SESIÓN EN CURSO</span> <strong id="barSession">00:00</strong></div><button aria-label="Contraer o expandir" class="btn ghost small" onclick="toggleSessionBar()">▾</button></div><div class="rest-banner hide" id="restBanner"><div><div class="tiny" id="restLabel">DESCANSO</div><strong id="restTimer" onclick="editRestTime()" title="Toca para ajustar el tiempo">01:30</strong></div><div class="actions" style="margin:0"><button class="btn secondary small" onclick="adjustRest(-15)">−15s</button><button class="btn secondary small" onclick="adjustRest(15)">+15s</button><button class="btn small" onclick="stopRest()">Omitir</button></div></div></div>

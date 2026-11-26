@@ -1,3 +1,40 @@
+# JOS Fit PWA v1.23.3 · corrección estructural de pestañas
+
+**Causa raíz del hueco negro al cambiar de pestaña** (no era el scroll,
+no era la caché, no era el `go()`): el HTML tenía un `</div>` de más al
+final de Hoy, dentro del último `<details>` ("Tu nivel de fuerza"). El
+navegador, al encontrarlo, cerró de golpe el `<details>`, la sección
+Hoy, el `<main>` y el contenedor `.app`. Resultado: las otras 4 pestañas
+(Entrenar, Nutrición, Progreso, Perfil) y la nota al pie quedaban FUERA
+del contenedor, como hijas directas de `<body>`, debajo de un `.app`
+con `min-height:100vh`. Al cambiar de pestaña, el contenido aparecía
+~1,000 px (una pantalla) más abajo, con el hueco negro arriba. Hoy no
+se veía afectado porque es la única pestaña que sí estaba dentro de
+`<main>`. La v1.23.2 solo arregló el scroll (que sí volvía a 0), pero el
+contenido seguía 1,000 px abajo.
+
+Reparación (directa, sin ZIP):
+- Borrado el `</div>` de más en Hoy (antes de `</details>` de
+  "Tu nivel de fuerza"). Ahora `<div>` y `<details>` cuadran en las 5
+  pestañas (Hoy 81/81 y 5/5; Nutrición 58/58 y 3/3; resto igual).
+- En Nutrición, `</div>` y `</details>` estaban invertidos al final del
+  formulario de alimentos: se pusieron en el orden correcto
+  (`</details>` antes de cerrar su `<div>` padre).
+- Verificado con jsdom (mismo parser que Chrome): las 5 secciones son
+  hijas de `<main>` y la nota vuelve a estar dentro de Hoy.
+- Se conserva el arreglo de scroll de la v1.23.2 (scroll-behavior:auto,
+  `scrollTopNow()` instantáneo, `display` en línea por pestaña).
+- Caché nueva `josfit-pwa-v1-23-3`. `tutorialVersion` sigue en 1.23.
+
+## Pruebas para el teléfono (v1.23.3)
+
+1. Abrir la app y confirmar que diga v1.23.3 (pie de Perfil).
+2. En Hoy, bajar hasta abajo y tocar Perfil, Progreso, Nutrición y
+   Entrenar: cada pestaña debe aparecer desde arriba al instante, sin
+   hueco negro y sin tener que subir ni bajar.
+3. Repetir la prueba 2 del teléfono de v1.23 (selector "Porción
+   doméstica" con porciones reales).
+
 # JOS Fit PWA v1.23.2 · scroll a inicio al cambiar de pestaña
 
 Reproducido en vivo (navegador, 26 Nov 07:04–07:09, v1.23.1): al bajar en
