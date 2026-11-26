@@ -1,3 +1,28 @@
+# JOS Fit PWA v1.23.1 · corrección de navegación
+
+Sobre v1.23 (commit 40dff28, tag v1.23), solo cambia la navegación entre
+pestañas: se eliminó la animación `fade` de `.page` (origen probable del
+área negra al cambiar de pestaña en Safari iOS) y `go()` ahora fija la
+visibilidad de cada pestaña de forma explícita (activa visible, resto
+ocultas), reinicia animación/transformación/opacidad y protege el
+`renderAll()` con `try/catch` para que un error de render no deje la
+pestaña en negro. Todos los ítems 31–44 de v1.23 quedan intactos.
+
+Se publica como v1.23.1 (y no como otra v1.23) porque cada contenido
+distinto necesita su propio número y su propio caché del service worker
+(`josfit-pwa-v1-23-1`): con el mismo número, el teléfono no actualiza
+los archivos en caché. `tutorialVersion` se queda en 1.23 a propósito:
+el tutorial no cambió y no debe volver a aparecer.
+
+## Pruebas para el teléfono (v1.23.1)
+
+1. Abrir la app y confirmar que diga v1.23.1 (pie de Perfil).
+2. Cambiar entre Hoy, Entrenar, Nutrición, Progreso y Perfil varias
+   veces: el contenido aparece al instante en cada cambio, sin área
+   negra y sin desplazar.
+3. Repetir la prueba 2 del teléfono de v1.23 (selector "Porción
+   doméstica" con porciones reales).
+
 # JOS Fit PWA v1.23 · correcciones de revisión (ítems 31–44)
 
 ## v1.23 — paquete de correcciones
