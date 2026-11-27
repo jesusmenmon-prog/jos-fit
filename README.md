@@ -1,3 +1,22 @@
+# JOS Fit PWA v1.23.4 · navegación v2 sobre corrección estructural
+
+**El ZIP recibido (`JOS_Fit_PWA_v1_23_fix_navegacion_v2.zip`) NO se subió tal cual: estaba basado en la v1.23.1 y traía de vuelta el bug estructural de la v1.23.3.** Verificado con diff y jsdom (26 Nov, ~18:15): el ZIP tenía el `</div>` de más al final de Hoy y las etiquetas `</div>`/`</details>` invertidas en Nutrición, su caché era `josfit-pwa-v1-23` y su pie decía v1.23. En jsdom, solo Hoy quedaba dentro de `<main>`; las otras 4 pestañas volvían a quedar fuera del contenedor (el hueco negro de ~1,000 px al cambiar de pestaña).
+
+Fusión (directa, sobre la v1.23.3 en vivo, commit e419618):
+- Se tomaron del ZIP solo sus cambios de navegación: nuevo `go()` con `resetPageViewport()` (resetea scroll de ventana, documento y `.main`, antes y después de `renderAll()`, con doble `requestAnimationFrame`), `scrollRestoration='manual'`, atributo `hidden` + `aria-hidden` por pestaña y regla CSS `.page[hidden]{display:none!important}`.
+- NO se tomó su `html{scroll-behavior:smooth}`: se conserva `scroll-behavior:auto` de la v1.23.2 (el scroll suave era lo que dejaba el reset a medias en Safari).
+- Se conserva íntegra la corrección estructural de la v1.23.3 (`</details>` final en Hoy, orden `</details></div>` en Nutrición; jsdom confirma las 5 secciones dentro de `<main>`).
+- `scrollTopNow()` y el `go()` anterior quedan sustituidos por `resetPageViewport()` + nuevo `go()` (sin referencias restantes a `scrollTopNow`).
+- Nuevos marcadores: pie v1.23.4, manifiesto "JOS Fit v1.23.4", caché `josfit-pwa-v1-23-4`. `tutorialVersion` sigue en 1.23.
+
+Revisión estática (26 Nov): JS inline `node --check` PASS; `sw.js` PASS; `OneSignalSDKWorker.js` PASS; un solo registro de service worker (`/jos-fit/OneSignalSDKWorker.js`); el único `controllerchange` solo re-renderiza el diagnóstico push, no recarga la página. **La auditoría estática es provisional: el veredicto de despliegue queda pendiente de la prueba en vivo en la URL publicada.**
+
+## Pruebas para el teléfono (v1.23.4)
+
+1. Abrir la app y confirmar que diga v1.23.4 (pie de Perfil).
+2. En Hoy, bajar hasta abajo y tocar Perfil, Progreso, Nutrición y Entrenar: cada pestaña debe aparecer desde arriba al instante, sin hueco negro y sin tener que subir ni bajar.
+3. Repetir la prueba 2 del teléfono de v1.23 (selector "Porción doméstica" con porciones reales).
+
 # JOS Fit PWA v1.23.3 · corrección estructural de pestañas
 
 **Causa raíz del hueco negro al cambiar de pestaña** (no era el scroll,
