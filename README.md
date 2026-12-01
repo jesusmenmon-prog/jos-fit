@@ -1,4 +1,4 @@
-# JOS Fit PWA v1.25 — candidata de estabilización
+# JOS Fit PWA v1.25.1 — candidata de estabilización
 
 Construida sobre la candidata v1.24 y la auditoría UX/UI/técnica del 1 de diciembre de 2026. Esta versión corrige la regresión crítica de avisos y atiende los hallazgos pendientes de la segunda auditoría.
 
@@ -30,3 +30,8 @@ Construida sobre la candidata v1.24 y la auditoría UX/UI/técnica del 1 de dici
 - Comparar respaldo y restauración de datos reales en un dispositivo de pruebas.
 
 La IA para registrar alimentos sigue fuera de alcance: requiere backend, consentimiento explícito y aviso de privacidad.
+
+## Hotfix del aviso de actualización
+- El mensaje de nueva versión ya no queda permanente: desaparece a los 8 segundos.
+- Se limita a una tarjeta compacta que no puede crecer hasta ocupar la pantalla; tocarla recarga la aplicación.
+- Esta corrección requiere desplegar los archivos actualizados y recargar la PWA para sustituir el HTML antiguo en caché.

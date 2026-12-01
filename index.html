@@ -428,7 +428,7 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){min-height:44px;d
 <div id="v113Strength"></div>
 <div id="v113SuppProfile"></div>
 <div class="card" style="margin-top:12px"><button class="btn secondary block" onclick="reopenTutorial()">Ver tutorial</button></div>
-<div class="footnote">JOS Fit PWA v1.25</div>
+<div class="footnote">JOS Fit PWA v1.25.1</div>
 </section>
 </main>
 <div class="session-bar hide" id="sessionBar"><div class="sb-row"><div onclick="go('training')" style="flex:1;min-width:0"><span class="tiny">SESIÓN</span> <strong id="barSession">00:00</strong><strong id="jfRestInline" class="jf-rest-inline hide"> · DESCANSO <span id="jfRestInlineTime">01:30</span></strong></div><button aria-label="Expandir controles de sesión" aria-expanded="false" class="btn ghost small" onclick="toggleSessionBar()">＋</button></div><div class="rest-banner hide" id="restBanner"><div><div class="tiny" id="restLabel">DESCANSO</div><strong id="restTimer" onclick="editRestTime()" title="Toca para ajustar el tiempo">01:30</strong></div><div class="actions" style="margin:0"><button class="btn secondary small" onclick="adjustRest(-15)">−15s</button><button class="btn secondary small" onclick="adjustRest(15)">+15s</button><button class="btn small" onclick="stopRest()">Omitir</button></div></div></div>
@@ -3365,7 +3365,7 @@ renderInitial();addExampleModeButton();addGlossaryHelpButtons();
 maybeShowBackupReminder();
 loadMexicanFoodCatalog();
 
-// JOS Fit v1.25 — estabilización de avisos, sesión y accesibilidad
+// JOS Fit v1.25.1 — hotfix: aviso de actualización compacto y temporal (sobre v1.25)
 (function(){
   const _renderActiveWorkoutQuality=renderActiveWorkout;
   function applyWorkoutFocus(){
@@ -3480,11 +3480,41 @@ body.jf-training-active .main{padding-bottom:150px!important}
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
       if(!controllerAtStart){controllerAtStart=true;return}
       const t=document.getElementById('toast');if(!t)return;
-      t.textContent='Nueva versión disponible · toca aquí para actualizar';t.classList.add('show');t.style.cursor='pointer';t.onclick=()=>location.reload();
+      // Aviso de actualización compacto y temporal: nunca debe cubrir el onboarding.
+      clearTimeout(toast._t);
+      t.textContent='Nueva versión disponible · toca aquí para actualizar';
+      t.classList.add('show','update-available');
+      t.style.cursor='pointer';
+      t.style.top='calc(72px + env(safe-area-inset-top))';
+      t.style.bottom='auto';
+      t.style.left='50%';
+      t.style.right='auto';
+      t.style.width='max-content';
+      t.style.maxWidth='calc(100vw - 32px)';
+      t.style.maxHeight='none';
+      t.style.height='auto';
+      t.style.lineHeight='1.35';
+      t.style.fontSize='14px';
+      t.style.padding='10px 14px';
+      t.style.whiteSpace='normal';
+      t.style.pointerEvents='auto';
+      t.setAttribute('role','button');
+      t.setAttribute('aria-label','Actualizar JOS Fit a la nueva versión');
+      t.onclick=()=>location.reload();
+      t._updateTimer=setTimeout(()=>{
+        t.classList.remove('show','update-available');
+        t.style.pointerEvents='none';
+        t.style.cursor='';
+        t.onclick=null;
+        t.removeAttribute('role');
+        t.removeAttribute('aria-label');
+      },8000);
     });
   }
 })();
 
 </script>
+
+<style id="josfit-update-toast-hotfix">#toast.update-available.show{pointer-events:auto!important;max-height:none!important;height:auto!important;line-height:1.35!important;font-size:14px!important;white-space:normal!important;width:max-content!important;max-width:calc(100vw - 32px)!important}</style>
 </body>
 </html>
