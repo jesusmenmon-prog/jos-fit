@@ -12,7 +12,7 @@
 <link href="icon-192.png" rel="apple-touch-icon"/>
 <title>JOS Fit</title>
 <style>
-:root{color-scheme:dark;--bg:#080a0f;--surface:#12151c;--surface2:#1a1e27;--surface3:#222834;--line:#2b313d;--text:#f5f7fb;--muted:#9299a6;--blue:#168cff;--blue2:#0879e8;--green:#32d583;--orange:#ff9b45;--red:#ff647c;--yellow:#ffd166;--radius:22px;--shadow:0 12px 36px #0005}*{box-sizing:border-box}html{scroll-behavior:auto;overflow-x:hidden}body{margin:0;overflow-x:hidden;min-width:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{width:100%;min-width:0;max-width:980px;margin:0 auto;min-height:100vh;padding-bottom:106px}.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#080a0fee;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#42a5ff,#0875e4);display:grid;place-items:center;font-weight:950;font-size:18px;box-shadow:0 6px 18px #168cff33}.brandname{font-weight:900;letter-spacing:.08em}.brandname span{color:var(--blue)}.brandmeta{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.offline{font-size:10px;color:#b8c0cc;border:1px solid var(--line);padding:6px 9px;border-radius:99px;white-space:nowrap}.top-actions{display:flex;align-items:center;gap:8px;min-width:0}.brandmeta{letter-spacing:.06em}.topbar{gap:10px;padding-left:14px;padding-right:14px}.brand{min-width:0}.brandmeta{font-size:9px;white-space:nowrap;text-transform:none}@media(max-width:390px){.topbar{padding-left:10px;padding-right:10px}.brand{gap:8px}.brandmark{width:36px;height:36px}.brandmeta{font-size:8.5px;letter-spacing:.02em}.offline{padding:5px 7px;font-size:9px}.top-actions .btn{padding:7px 8px;font-size:10px}}.main{padding:20px}.page[hidden]{display:none!important}.page{display:none;opacity:1;transform:none!important;-webkit-transform:none!important;animation:none!important;backface-visibility:visible;-webkit-backface-visibility:visible}.page.active{display:block;visibility:visible!important;opacity:1!important;transform:none!important;-webkit-transform:none!important;animation:none!important}@keyframes fade{from{opacity:1}to{opacity:1}}.eyebrow{color:var(--blue);font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.heading{font-size:clamp(27px,5vw,37px);font-weight:850;letter-spacing:-.045em;line-height:1.12;margin:7px 0}.sub{color:var(--muted);margin:5px 0 18px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}.section-title h2{font-size:19px;letter-spacing:-.025em;margin:0}.section-title .hint{font-size:11px;color:var(--muted)}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow)}.card+.card{margin-top:12px}.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin:17px 0}.metric-label{color:var(--muted);font-size:11px}.metric{font-size:clamp(24px,5vw,31px);font-weight:850;letter-spacing:-.05em;margin:4px 0}.metric small{font-size:12px;color:var(--muted);font-weight:650;letter-spacing:0}.progress{height:7px;background:#303641;border-radius:99px;overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:var(--blue);border-radius:99px}.macro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.macro{background:#0c0f15;border:1px solid #282e39;border-radius:15px;padding:11px}.macro-name{color:var(--muted);font-size:10px}.macro-value{font-size:19px;font-weight:800;margin-top:3px}.macro-track{height:5px;background:#303641;border-radius:99px;margin-top:8px;overflow:hidden}.macro-track span{display:block;height:100%;border-radius:99px;background:var(--blue)}
+:root{color-scheme:dark;--bg:#080a0f;--surface:#12151c;--surface2:#1a1e27;--surface3:#222834;--line:#2b313d;--text:#f5f7fb;--muted:#9299a6;--blue:#168cff;--blue2:#0879e8;--green:#32d583;--orange:#ff9b45;--red:#ff647c;--yellow:#ffd166;--radius:22px;--shadow:0 12px 36px #0005}*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;overflow-x:hidden;min-width:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{width:100%;min-width:0;max-width:980px;margin:0 auto;min-height:100vh;padding-bottom:106px}.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#080a0fee;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#42a5ff,#0875e4);display:grid;place-items:center;font-weight:950;font-size:18px;box-shadow:0 6px 18px #168cff33}.brandname{font-weight:900;letter-spacing:.08em}.brandname span{color:var(--blue)}.brandmeta{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.offline{font-size:10px;color:#b8c0cc;border:1px solid var(--line);padding:6px 9px;border-radius:99px;white-space:nowrap}.top-actions{display:flex;align-items:center;gap:8px;min-width:0}.brandmeta{letter-spacing:.06em}.topbar{gap:10px;padding-left:14px;padding-right:14px}.brand{min-width:0}.brandmeta{font-size:9px;white-space:nowrap;text-transform:none}@media(max-width:390px){.topbar{padding-left:10px;padding-right:10px}.brand{gap:8px}.brandmark{width:36px;height:36px}.brandmeta{font-size:8.5px;letter-spacing:.02em}.offline{padding:5px 7px;font-size:9px}.top-actions .btn{padding:7px 8px;font-size:10px}}.main{padding:20px}.page[hidden]{display:none!important}.page{display:none;opacity:1;transform:none!important;-webkit-transform:none!important;animation:none!important;backface-visibility:visible;-webkit-backface-visibility:visible}.page.active{display:block;visibility:visible!important;opacity:1!important;transform:none!important;-webkit-transform:none!important;animation:none!important}@keyframes fade{from{opacity:1}to{opacity:1}}.eyebrow{color:var(--blue);font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.heading{font-size:clamp(27px,5vw,37px);font-weight:850;letter-spacing:-.045em;line-height:1.12;margin:7px 0}.sub{color:var(--muted);margin:5px 0 18px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}.section-title h2{font-size:19px;letter-spacing:-.025em;margin:0}.section-title .hint{font-size:11px;color:var(--muted)}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow)}.card+.card{margin-top:12px}.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin:17px 0}.metric-label{color:var(--muted);font-size:11px}.metric{font-size:clamp(24px,5vw,31px);font-weight:850;letter-spacing:-.05em;margin:4px 0}.metric small{font-size:12px;color:var(--muted);font-weight:650;letter-spacing:0}.progress{height:7px;background:#303641;border-radius:99px;overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:var(--blue);border-radius:99px}.macro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.macro{background:#0c0f15;border:1px solid #282e39;border-radius:15px;padding:11px}.macro-name{color:var(--muted);font-size:10px}.macro-value{font-size:19px;font-weight:800;margin-top:3px}.macro-track{height:5px;background:#303641;border-radius:99px;margin-top:8px;overflow:hidden}.macro-track span{display:block;height:100%;border-radius:99px;background:var(--blue)}
 .macro-protein .macro-track span{background:var(--blue)}
 .macro-carbs .macro-track span{background:#27c779}
 .macro-fat .macro-track span{background:#f5a044}
@@ -218,7 +218,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 .glossary-help{display:inline-grid;place-items:center;width:19px;height:19px;margin-left:4px;border:1px solid var(--blue);border-radius:50%;background:transparent;color:var(--blue);font-size:12px;font-weight:800;line-height:1;vertical-align:middle}
 #josExampleBanner .btn{background:#168cff;color:#fff;border:0}
 
-/* JOS Fit v1.23: repintado, contraste y áreas seguras */
+/* JOS Fit v1.24: estabilidad, accesibilidad y sesión */
 #josSplash .jos-splash-loader{width:46px;height:4px;margin:22px auto 0;border-radius:9px;background:#263244;overflow:hidden}
 #josSplash .jos-splash-loader i{display:block;width:40%;height:100%;background:#168cff;border-radius:9px;animation:josLoad 1s ease-in-out infinite alternate}
 @keyframes josLoad{from{transform:translateX(0)}to{transform:translateX(150%)}}
@@ -227,6 +227,39 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 .toast,#toast{bottom:calc(112px + env(safe-area-inset-bottom))!important}
 .danger-disclosure{margin-top:18px;border:1px solid #713b42;border-radius:14px;padding:10px}
 </style>
+
+<style id="josfit-v124-quality">
+:root{--jf-bottom-space:calc(88px + env(safe-area-inset-bottom))}
+html{min-height:100%;scroll-behavior:auto}
+body{min-height:100dvh}
+.app{min-height:100dvh;padding-bottom:var(--jf-bottom-space)!important}
+.page{padding-bottom:var(--jf-bottom-space)!important}
+.toast{top:calc(72px + env(safe-area-inset-top))!important;bottom:auto!important;z-index:1200;max-width:min(92vw,480px)}
+button,.btn,.nav-btn,.set-done,.ex-menu-btn,.glossary-help{min-height:44px}
+input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
+input,select,textarea{font-size:max(16px,1rem)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #168cff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.exercise-card.focus-collapsed .set-table,.exercise-card.focus-collapsed .exercise-actions,.exercise-card.focus-collapsed .rest-cta,.exercise-card.focus-collapsed .footnote,.exercise-card.focus-collapsed .tiny{display:none!important}
+.exercise-card .focus-toggle{min-height:36px;padding:4px 9px;font-size:12px}
+.exercise-card.focus-collapsed{padding-bottom:10px}
+@media(min-width:700px){.toast{max-width:420px}}
+</style>
+
+<style id="josfit-v124-layout">
+#nutrition .macro-grid,#nutrition .macro-cards,#nutrition .kpis.grid{align-items:stretch}
+#nutrition .kpis.grid>.card{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+#nutrition .macro-card{height:100%;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+#nutrition .food-search-label{display:block;margin-bottom:10px}
+#trainingPicker #jfStartWorkoutTop{position:sticky;top:calc(66px + env(safe-area-inset-top));z-index:5;box-shadow:0 8px 24px #0005}
+#home #josExampleBtn{margin:8px 0 12px}
+#home .heading+#josExampleBtn{display:inline-flex}
+#toast.show{pointer-events:auto}
+.set-done{width:44px!important;height:44px!important;min-width:44px}
+.glossary-help{width:44px!important;height:44px!important;min-width:44px;border-radius:12px}
+body :is(.tiny,.hint,.footnote,.eyebrow,.set-head,.nav-btn,small){font-size:clamp(12px,.75em,16px)!important}
+button,.btn{font-size:clamp(12px,.875em,16px)}
+</style>
 </head>
 <body>
 <div class="app">
@@ -234,7 +267,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 <main class="main">
 <section class="page active" id="home">
 <div class="eyebrow" id="todayLabel">TU RESUMEN</div><h1 class="heading">Hoy toca avanzar<span style="color:var(--blue)">.</span></h1><p class="sub">Entrenamiento, nutrición y recuperación en un solo lugar.</p>
-<div class="card first-use hide" id="homeFirstUse"><div class="row"><strong>Empieza en 3 pasos</strong><button class="btn ghost small" type="button" aria-label="Cerrar la guía" onclick="dismissFirstUse()">✕</button></div><ol><li>Completa tu perfil <button class="btn secondary small" type="button" onclick="go('profile')">Ir al perfil</button></li><li>Revisa tu rutina de hoy <button class="btn secondary small" type="button" onclick="goToTodaysWorkout()">Ver rutina</button></li><li>Toca «Empezar entrenamiento de hoy», justo debajo de esta guía, para iniciar tu primera sesión.</li></ol></div>
+<div class="card first-use hide" id="homeFirstUse"><div class="row"><strong>Empieza en 3 pasos</strong><button class="btn ghost small" type="button" aria-label="Cerrar la guía" onclick="dismissFirstUse()">✕</button></div><ol><li>Completa tu perfil <button class="btn secondary small" type="button" onclick="go('profile')">Ir al perfil</button></li><li>Revisa tu rutina de hoy <button class="btn secondary small" type="button" onclick="goToTodaysWorkout()">Ver rutina</button></li><li>Toca «Empezar entrenamiento de hoy» en la tarjeta Plan de hoy para iniciar tu primera sesión.</li></ol></div>
 <div class="hero-layout">
 <div class="hero-card"><div class="eyebrow">PLAN DE HOY</div><div class="hero-title" id="homePlan">Elige tu sesión</div><p class="tiny" id="homePlanDesc">Selecciona la rutina que corresponde a tu día.</p><button class="btn big-start" id="homeStartBtn" onclick="homeStartAction()">Empezar entrenamiento de hoy</button><button class="btn ghost small" onclick="goToTodaysWorkout()">Ver la rutina →</button></div>
 </div>
@@ -261,10 +294,10 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 <div class="schedule-list" id="homeMealSchedule" style="margin-top:11px"><div class="empty">Configura tus horarios en Perfil para generar tu plan.</div></div>
 </div></details>
 <details class="tab-disclosure" id="homeCoachGroup"><summary>Coach y nivel</summary><div class="disclosure-panel">
-<div class="row"><div class="section-title"><h2>Coach del día</h2></div><button class="btn ghost small" type="button" onclick="openGlossary()">? Glosario</button></div><span class="badge blue">JOS Fit</span></div>
+<div class="row"><div class="section-title"><h2>Coach del día</h2></div><button class="btn ghost small" type="button" onclick="openGlossary()">? Glosario</button><span class="badge blue">JOS Fit</span></div>
 <div class="card coach-card"><div class="row" style="justify-content:flex-start"><div class="coach-mark">✦</div><div><strong>Una recomendación para hoy</strong><div class="tiny">Consejos orientativos que se ajustan a tus registros y metas estimadas.</div></div></div><p id="dailyAdvice" style="font-size:13px;margin:12px 0 0">Completa tu perfil y check-in para recibir recomendaciones.</p></div><div aria-live="polite" class="sleep-card" id="homeSleepSchedule"></div>
 <div class="card" id="v113HomeLevelCard" role="button" tabindex="0" onclick="go('profile')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('profile')}"><div class="row"><strong>Tu nivel de fuerza</strong><span class="badge blue" id="v113HomeLevel">—</span></div></div>
-</details>
+</div></details>
 <div class="footnote">JOS Fit guarda los datos localmente en este dispositivo. Exporta respaldos de seguridad periódicamente.</div>
 </section>
 <section class="page" id="training">
@@ -316,7 +349,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 </div>
 <div class="macro-grid" style="margin-top:12px"><div class="macro"><div class="macro-name">Tu porción · kcal</div><div class="macro-value" id="portionKcal">0</div></div><div class="macro"><div class="macro-name">Proteína</div><div class="macro-value" id="portionP">0 g</div></div><div class="macro"><div class="macro-name">Carbohidratos / grasa</div><div class="macro-value" id="portionCF">0 / 0 g</div></div></div>
 <div class="actions"><button class="btn block" onclick="addFood()">Guardar alimento</button><button class="btn ghost" onclick="clearFoodForm()">Limpiar</button></div>
-</div></details></div>
+</div></div></details>
 
 <div class="section-title"><h2>Registro del día</h2><span class="hint" id="nutritionDate"></span></div><div class="grid" id="nutritionMeals"><div class="empty">Todavía no hay alimentos.</div></div>
 <div class="footnote">Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO.</div><details class="disclosure"><summary>Fuente</summary><div class="disclosure-body tiny">Los alimentos genéricos provienen de la Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO. Valores por 100 g; el estado crudo/cocido se indica en cada registro. Los valores faltantes no se sustituyen por cero. Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO. CONABIO. 2023. Sistema de Información sobre Agrobiodiversidad; Bourges Rodríguez, H. G. N., Camacho Parra, M. A., Morales Guerrero, J. C. 2019. Composición de alimentos mexicanos Base de Datos Extensa. INCMNSZ.</div></details>
@@ -370,7 +403,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 <div id="v113Strength"></div>
 <div id="v113SuppProfile"></div>
 <div class="card" style="margin-top:12px"><button class="btn secondary block" onclick="reopenTutorial()">Ver tutorial</button></div>
-<div class="footnote">JOS Fit PWA v1.23.4 · Navegación v2 + corrección estructural de pestañas.</div>
+<div class="footnote">JOS Fit PWA v1.24</div>
 </section>
 </main>
 <div class="session-bar hide" id="sessionBar"><div class="sb-row"><div onclick="go('training')" style="flex:1"><span class="tiny">SESIÓN EN CURSO</span> <strong id="barSession">00:00</strong></div><button aria-label="Contraer o expandir" class="btn ghost small" onclick="toggleSessionBar()">▾</button></div><div class="rest-banner hide" id="restBanner"><div><div class="tiny" id="restLabel">DESCANSO</div><strong id="restTimer" onclick="editRestTime()" title="Toca para ajustar el tiempo">01:30</strong></div><div class="actions" style="margin:0"><button class="btn secondary small" onclick="adjustRest(-15)">−15s</button><button class="btn secondary small" onclick="adjustRest(15)">+15s</button><button class="btn small" onclick="stopRest()">Omitir</button></div></div></div>
@@ -474,6 +507,7 @@ function loadData(){
   }
 }
 let data=loadData(),selectedSplit='Push',active=data.activeWorkout||null,editingSplit=null,editingWorkoutIndex=null,restRemaining=0,restInterval=null,sessionInterval=null,sessionElapsed=0,foodSearchLock=0;
+let lastPersistedDataSnapshot=JSON.stringify(data);
 let tutorialStep=0,sessionEditorDraft=null,routineRecommendation=null,selectedCustomRoutineId=null,editingCustomRoutineId=null;
 
 // ---- v1.17 · Gestor de hojas apiladas ----
@@ -504,9 +538,13 @@ function save(options={}){
     localStorage.setItem(KEY,JSON.stringify(data));
   }catch(e){
     console.error('localStorage save error:',e);
-    toast('⚠️ Error al guardar: almacenamiento lleno o privado');
+    try{data=JSON.parse(lastPersistedDataSnapshot);active=data.activeWorkout||null}catch(rollbackError){console.error('No se pudo restaurar el último estado guardado',rollbackError)}
+    toast('⚠️ No se guardaron los cambios. Se restauró el último estado guardado.');
+    return false;
   }
+  lastPersistedDataSnapshot=JSON.stringify(data);
   if(options.render!==false)renderAll();
+  return true;
 }
 
 function currentDay(){if(!data.days[today()])data.days[today()]={meals:[],check:null};return data.days[today()]}
@@ -528,23 +566,19 @@ function go(id){
     const active=p===page;
     p.classList.toggle('active',active);
     p.hidden=!active;
-    p.style.display=active?'block':'none';
-    p.style.visibility=active?'visible':'hidden';
     p.setAttribute('aria-hidden',active?'false':'true');
   });
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-  page.style.animation='none';
-  page.style.transform='none';
-  page.style.webkitTransform='none';
-  page.style.opacity='1';
-  page.style.visibility='visible';
-  page.style.display='block';
-  page.hidden=false;
-  resetPageViewport();
-  try{renderAll()}catch(err){console.error('Error al actualizar la pestaña '+id,err)}
-  // renderAll puede cambiar la altura del documento; repetir el reset después del repintado.
-  resetPageViewport();
-  requestAnimationFrame(()=>{page.style.display='block';page.style.visibility='visible';page.hidden=false;void page.offsetHeight;resetPageViewport()});
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  const renderers={home:renderHome,training:renderTraining,nutrition:renderNutrition,progress:renderProgress,profile:renderProfile};
+  try{
+    renderers[id]?.();
+    if(id==='home'||id==='profile')renderSleepScheduleCard(id==='home'?'homeSleepSchedule':'profileSleepSchedule',id);
+    prefillCheckin();renderWater();renderNotifyCard();syncSessionBar();
+    if(typeof addGlossaryHelpButtons==='function')addGlossaryHelpButtons();
+    if(typeof updateRestLayout==='function')updateRestLayout();
+  }catch(err){console.error('Error al actualizar la pestaña '+id,err)}
+  requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
 }
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 // Escape se gestiona una sola vez con el administrador de hojas apiladas.
@@ -986,7 +1020,7 @@ function renderExerciseCard(ex,idx){
   const cols=useRir?'':' style="grid-template-columns:34px 1fr 1fr 44px"';
   const previous=prev?`Anterior (${prev.date}): ${prev.sets.map(s=>`${num(s.weight)} kg × ${num(s.reps)}`).join(' · ')}`:'Sin registro anterior';
   const rows=ex.sets.map((s,i)=>`<div class="set-table"${cols}><span class="set-kind ${s.type==='warmup'?'warm':''}">${s.type==='warmup'?'W':i+1}${setIsLivePR(ex,s)?'<span class="pr-badge" style="margin-left:2px">★</span>':''}</span><input class="set-input" type="number" inputmode="decimal" step="0.5" aria-label="Peso kg" placeholder="kg" value="${escapeHTML(s.weight)}" onchange="updateSet(${idx},${i},'weight',this.value)"><input class="set-input" type="number" inputmode="numeric" aria-label="Repeticiones" placeholder="reps" value="${escapeHTML(s.reps)}" onchange="updateSet(${idx},${i},'reps',this.value)">${useRir?`<select class="set-input" aria-label="RIR" onchange="updateSet(${idx},${i},'rir',this.value)"><option value="">RIR</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${String(s.rir)===String(n)?'selected':''}>${n}</option>`).join('')}</select>`:''}<button class="set-done ${s.done?'done':''}" aria-label="Marcar serie" onclick="toggleSet(${idx},${i})">${s.done?'✓':'○'}</button></div>`).join('');
-  return `<div class="exercise-card"><div class="exercise-top"><div><div class="exercise-name ex-link" data-ex="${escapeHTML(ex.name)}" role="button" tabindex="0" aria-label="Ver técnica de ${escapeHTML(ex.name)}" onclick="openExerciseDetail(this.dataset.ex)" onkeydown="if(event.key==='Enter')openExerciseDetail(this.dataset.ex)">${escapeHTML(ex.name)} <span class="info-ico" aria-hidden="true">ⓘ</span></div><div class="exercise-muscle">${escapeHTML(ex.group)} · objetivo ${ex.min}–${ex.max} reps${ex.sets.some(x=>setIsLivePR(ex,x))?'<span class="pr-badge">¡Nuevo récord!</span>':''}</div></div><div style="display:flex;align-items:center;gap:6px"><span class="exercise-set-count">${ex.sets.filter(s=>s.done).length}/${ex.sets.length}</span><button class="ex-menu-btn" type="button" aria-label="Opciones de ${escapeHTML(ex.name)}" onclick="openExerciseMenu(${idx})">⋮</button></div></div><div class="tiny" style="margin-top:7px">${escapeHTML(previous)}</div><div class="set-table"${cols}><span class="set-head">SERIE</span><span class="set-head">KG</span><span class="set-head">REPS</span>${useRir?'<span class="set-head">RIR</span>':''}<span class="set-head">✓</span></div>${rows}${ex.sets.some(x=>x.done&&x.type!=='warmup')?`<button class="rest-cta" type="button" onclick="startRestFor(${idx})">⏱ Descanso ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</button>`:''}<div class="exercise-actions"><button class="btn secondary small" onclick="addSet(${idx},'warmup')">+ Calentamiento</button><button class="btn secondary small" onclick="addSet(${idx},'working')">+ Serie</button><button class="btn ghost small" onclick="startRestFor(${idx})">Descanso ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</button><button class="btn ghost small" onclick="showExerciseAdvice(${idx})">Progresión</button><button class="ex-link-prog" type="button" data-ex="${escapeHTML(ex.name)}" onclick="openExerciseDetail(this.dataset.ex)">Ver mi progresión</button><button class="btn small" onclick="finishExercise(${idx})">Terminar ejercicio</button></div><label class="tiny" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" style="width:auto" ${useRir?'checked':''} onchange="toggleRir(${idx},this.checked)">Registrar RIR (repeticiones que te quedaban en reserva)</label><div class="exercise-actions" style="margin-top:6px"><span class="tiny" style="align-self:center">Descanso de este ejercicio (se recuerda)</span><button class="btn secondary small" onclick="changeExRest(${idx},-15)">−15 s</button><button class="btn secondary small" onclick="changeExRest(${idx},15)">+15 s</button></div><div id="advice-${idx}" class="footnote"></div></div>`
+  return `<div class="exercise-card"><div class="exercise-top"><div><div class="exercise-name ex-link" data-ex="${escapeHTML(ex.name)}" role="button" tabindex="0" aria-label="Ver técnica de ${escapeHTML(ex.name)}" onclick="openExerciseDetail(this.dataset.ex)" onkeydown="if(event.key==='Enter')openExerciseDetail(this.dataset.ex)">${escapeHTML(ex.name)} <span class="info-ico" aria-hidden="true">ⓘ</span></div><div class="exercise-muscle">${escapeHTML(ex.group)} · objetivo ${ex.min}–${ex.max} reps${ex.sets.some(x=>setIsLivePR(ex,x))?'<span class="pr-badge">¡Nuevo récord!</span>':''}</div></div><div style="display:flex;align-items:center;gap:6px"><span class="exercise-set-count">${ex.sets.filter(s=>s.done).length}/${ex.sets.length}</span><button class="ex-menu-btn" type="button" aria-label="Opciones de ${escapeHTML(ex.name)}" onclick="openExerciseMenu(${idx})">⋮</button></div></div><div class="tiny" style="margin-top:7px">${escapeHTML(previous)}</div><div class="set-table"${cols}><span class="set-head">SERIE</span><span class="set-head">KG</span><span class="set-head">REPS</span>${useRir?'<span class="set-head">RIR</span>':''}<span class="set-head">✓</span></div>${rows}${ex.sets.some(x=>x.done&&x.type!=='warmup')?`<button class="rest-cta" type="button" onclick="startRestFor(${idx})">⏱ Descanso ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</button>`:''}<div class="exercise-actions"><button class="btn secondary small" onclick="addSet(${idx},'working')">+ Serie</button><button class="btn small" onclick="finishExercise(${idx})">Terminar ejercicio</button></div><label class="tiny" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" style="width:auto" ${useRir?'checked':''} onchange="toggleRir(${idx},this.checked)">Registrar RIR (repeticiones que te quedaban en reserva)</label><div id="advice-${idx}" class="footnote"></div></div>`
 }
 
 function updateSet(exIdx,setIdx,field,value){if(!active)return;const ex=active.exercises[exIdx],set=ex?.sets[setIdx];if(!set)return;const old=set[field];set[field]=value===''?'':num(value);let moved=false;if(field==='weight'&&set.weight!==''&&ex.sets.findIndex(x=>x.type===set.type)===setIdx){ex.sets.forEach((x,j)=>{if(j>setIdx&&x.type===set.type&&!x.done&&(String(x.weight).trim()===''||String(x.weight)===String(old))){x.weight=set.weight;moved=true}})}data.activeWorkout=active;save({render:false});if(moved)renderActiveWorkout()}
@@ -1612,6 +1646,18 @@ function importData(ev){
       if(imported.checks!==undefined&&!Array.isArray(imported.checks))throw new Error('check-ins inválidos');
       if(imported.weeklyLogs!==undefined&&!Array.isArray(imported.weeklyLogs))throw new Error('mediciones inválidas');
       if(imported.days!==undefined&&(typeof imported.days!=='object'||Array.isArray(imported.days)))throw new Error('días inválidos');
+      if(imported.profile.age!=null&&(!Number.isFinite(Number(imported.profile.age))||Number(imported.profile.age)<0||Number(imported.profile.age)>120))throw new Error('edad inválida');
+      if(imported.profile.weight!=null&&(!Number.isFinite(Number(imported.profile.weight))||Number(imported.profile.weight)<0||Number(imported.profile.weight)>500))throw new Error('peso inválido');
+      if(imported.profile.heightCm!=null&&(!Number.isFinite(Number(imported.profile.heightCm))||Number(imported.profile.heightCm)<0||Number(imported.profile.heightCm)>300))throw new Error('estatura inválida');
+      if(imported.templates!==undefined&&(!imported.templates||typeof imported.templates!=='object'||Array.isArray(imported.templates)))throw new Error('rutinas inválidas');
+      if(imported.customExercises!==undefined&&(!imported.customExercises||typeof imported.customExercises!=='object'||Array.isArray(imported.customExercises)))throw new Error('ejercicios personalizados inválidos');
+      if(imported.foodCache!==undefined&&!Array.isArray(imported.foodCache))throw new Error('catálogo local inválido');
+      if(imported.foodFavorites!==undefined&&!Array.isArray(imported.foodFavorites))throw new Error('favoritos inválidos');
+      if(imported.activeWorkout!==undefined&&imported.activeWorkout!==null&&(!imported.activeWorkout||typeof imported.activeWorkout!=='object'||!Array.isArray(imported.activeWorkout.exercises)))throw new Error('sesión activa inválida');
+      for(const [date,day] of Object.entries(imported.days||{})){if(!day||typeof day!=='object'||Array.isArray(day))throw new Error(`día inválido: ${date}`);if(day.meals!==undefined&&!Array.isArray(day.meals))throw new Error(`comidas inválidas: ${date}`);if(day.check!==undefined&&day.check!==null&&typeof day.check!=='object')throw new Error(`check-in inválido: ${date}`)}
+      if(imported.workouts.some(w=>!w||typeof w!=='object'||Array.isArray(w)))throw new Error('sesiones históricas inválidas');
+      if(!confirm('Importar este respaldo reemplazará los datos actuales. Se descargará una copia de seguridad antes de continuar. ¿Deseas seguir?')){ev.target.value='';return}
+      exportData();
       data={...structuredClone(DEFAULTS),...imported};
       data.profile={...structuredClone(DEFAULTS.profile),...(imported.profile||{})};
       data.days=imported.days&&typeof imported.days==='object'?imported.days:{};
@@ -1631,7 +1677,7 @@ function importData(ev){
   reader.readAsText(file);
 }
 
-function resetData(){if(!confirm('¿Borrar todos los registros locales? Esta acción no se puede deshacer. Exporta un respaldo antes.'))return;clearInterval(sessionInterval);stopRest();data=structuredClone(DEFAULTS);active=null;selectedSplit='Push';save();startOnboarding();toast('Datos locales borrados; completa tu evaluación inicial')}
+function resetData(){if(!confirm('¿Borrar todos los registros locales? Esta acción no se puede deshacer.'))return;if(confirm('¿Deseas descargar un respaldo de tus datos antes de borrarlos?'))exportData();clearInterval(sessionInterval);stopRest();data=structuredClone(DEFAULTS);active=null;selectedSplit='Push';const saved=save();if(saved===false)return;startOnboarding();toast('Datos locales borrados; completa tu evaluación inicial')}
 
 
 // ---------------- JOS Fit v1.6 · Evaluación inicial adaptativa ----------------
@@ -2511,7 +2557,7 @@ function renderFoodDetail(p,grams=null){grams=Number(grams)>0?Number(grams):(num
   const sodium=d.sodium!==null&&Number.isFinite(Number(d.sodium))?`<div class="row"><span>Sodio</span><strong>${fmt(d.sodium)} mg</strong></div>`:'';
   const quality=d.quality==='analizado_con_desviacion_energetica'||Math.abs(d.energyDeviation)>10?`<p class="recovery-box">Revisar energía: la diferencia entre energía declarada y cálculo de macros supera el umbral de referencia. Se conservan los valores originales de la fuente.</p>`:'';
   const sourceName=d.source&&d.source.name?d.source.name:'';const attrib=sourceName==='INCMNSZ / SiAgroBD / CONABIO'?'INCMNSZ · SiAgroBD · CONABIO':sourceName||(d.kind==='generic'?'INCMNSZ · SiAgroBD · CONABIO':d.kind==='commercial'?'Open Food Facts / etiqueta del producto':'Alimento creado por ti');
-  return `<div class="tiny">${escapeHTML(brand)} · Datos por 100 g</div><div class="food-detail-grid" style="margin:12px 0"><div class="food-detail-macro"><small>ENERGÍA</small><b>${fmt(d.kcal)}</b><small>kcal</small></div><div class="food-detail-macro"><small>PROTEÍNA</small><b>${fmt(d.p)}</b><small>g</small></div><div class="food-detail-macro"><small>CARBOHIDRATOS</small><b>${fmt(d.c)}</b><small>g</small></div><div class="food-detail-macro"><small>GRASAS</small><b>${fmt(d.f)}</b><small>g</small></div></div><div class="tiny">Distribución energética aproximada de los macros</div><div class="food-macro-bar"><span style="width:${pct.p}%;background:#168cff"></span><span style="width:${pct.c}%;background:#32d583"></span><span style="width:${pct.f}%;background:#ffb454"></span></div><div class="row tiny"><span>Proteína ${Math.round(pct.p)}%</span><span>Carbs ${Math.round(pct.c)}%</span><span>Grasas ${Math.round(pct.f)}%</span></div>${quality}<details class="disclosure" style="margin-top:12px"><summary>Información Nutricional</summary><div class="disclosure-body grid">${fiber}${sodium||'<span class="tiny">Sodio: sin dato disponible en la fuente.</span>'}${!fiber?'<span class="tiny">Fibra dietaria total: sin dato disponible en la fuente.</span>':''}</div></details><div class="divider"></div><div class="formgrid"><div class="field"><label>Cantidad (g)</label><input id="foodDetailGrams" type="number" min="1" max="5000" step="1" value="${Math.max(1,num(grams)||100)}" oninput="updateFoodDetailTotals()"></div><div class="field"><label>Porción doméstica</label><select id="foodDetailPortion" onchange="applyFoodDetailPortion()">${portions.map(x=>`<option value="${num(x.grams)}" ${Number(x.grams)===Number(grams)?'selected':''}>${escapeHTML(x.label)} · ${num(x.grams)} g</option>`).join('')}</select></div><div class="field"><label>Agregar a</label><select id="foodDetailMeal"><option>Desayuno</option><option>Comida</option><option>Cena</option><option>Snack</option></select></div><div class="field"><label>Totales de esta porción</label><div id="foodDetailTotals" class="tiny" style="padding:10px;background:#0b0f16;border-radius:10px"></div></div></div><div class="row" style="margin-top:12px"><button id="foodDetailFavorite" class="btn secondary" type="button" onclick="toggleFoodFavoriteDetail()">${foodIsFavorite(p)?'♥ Favorito':'♡ Favorito'}</button><button class="btn" type="button" onclick="addFoodFromDetail()">Agregar alimento</button></div><p class="footnote">Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO.</p><details class="disclosure"><summary>Fuente</summary><div class="disclosure-body tiny">${escapeHTML(attrib)}. Valores expresados por 100 g de alimento; verifica preparación y porción real.</div></details>`;
+  return `<div class="tiny">${escapeHTML(brand)} · Datos por 100 g</div><div class="food-detail-grid" style="margin:12px 0"><div class="food-detail-macro"><small>ENERGÍA</small><b>${fmt(d.kcal)}</b><small>kcal</small></div><div class="food-detail-macro"><small>PROTEÍNA</small><b>${fmt(d.p)}</b><small>g</small></div><div class="food-detail-macro"><small>CARBOHIDRATOS</small><b>${fmt(d.c)}</b><small>g</small></div><div class="food-detail-macro"><small>GRASAS</small><b>${fmt(d.f)}</b><small>g</small></div></div><div class="tiny">Distribución energética aproximada de los macros</div><div class="food-macro-bar"><span style="width:${pct.p}%;background:#168cff"></span><span style="width:${pct.c}%;background:#32d583"></span><span style="width:${pct.f}%;background:#ffb454"></span></div><div class="row tiny"><span>Proteína ${Math.round(pct.p)}%</span><span>Carbs ${Math.round(pct.c)}%</span><span>Grasas ${Math.round(pct.f)}%</span></div>${quality}<details class="disclosure" style="margin-top:12px"><summary>Información Nutricional</summary><div class="disclosure-body grid">${fiber}${sodium||'<span class="tiny">Sodio: sin dato disponible en la fuente.</span>'}${!fiber?'<span class="tiny">Fibra dietaria total: sin dato disponible en la fuente.</span>':''}</div></details><div class="divider"></div><div class="formgrid"><div class="field"><label>Cantidad (g)</label><input id="foodDetailGramsLegacy" type="number" min="1" max="5000" step="1" value="${Math.max(1,num(grams)||100)}" oninput="updateFoodDetailTotals()"></div><div class="field"><label>Porción doméstica</label><select id="foodDetailPortionLegacy" onchange="applyFoodDetailPortion()">${portions.map(x=>`<option value="${num(x.grams)}" ${Number(x.grams)===Number(grams)?'selected':''}>${escapeHTML(x.label)} · ${num(x.grams)} g</option>`).join('')}</select></div><div class="field"><label>Agregar a</label><select id="foodDetailMealLegacy"><option>Desayuno</option><option>Comida</option><option>Cena</option><option>Snack</option></select></div><div class="field"><label>Totales de esta porción</label><div id="foodDetailTotalsLegacy" class="tiny" style="padding:10px;background:#0b0f16;border-radius:10px"></div></div></div><div class="row" style="margin-top:12px"><button id="foodDetailFavorite" class="btn secondary" type="button" onclick="toggleFoodFavoriteDetail()">${foodIsFavorite(p)?'♥ Favorito':'♡ Favorito'}</button><button class="btn" type="button" onclick="addFoodFromDetail()">Agregar alimento</button></div><p class="footnote">Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO.</p><details class="disclosure"><summary>Fuente</summary><div class="disclosure-body tiny">${escapeHTML(attrib)}. Valores expresados por 100 g de alimento; verifica preparación y porción real.</div></details>`;
 }
 function openFoodDetail(p,grams=null){grams=Number(grams)>0?Number(grams):(num(p?.portions?.[0]?.grams)||100);foodDetailProduct=p;document.getElementById('foodDetailTitle').textContent=p.name||'Alimento';document.getElementById('foodDetailContent').innerHTML=renderFoodDetail(p,grams);updateFoodDetailTotals();openSheet('foodDetailModal')}
 function updateFoodDetailTotals(){const p=foodDetailProduct;if(!p)return;const g=Math.max(0,num(document.getElementById('foodDetailGrams')?.value)||0),f=g/100,k=num(p.kcal)*f,pr=num(p.p)*f,c=num(p.c)*f,fa=num(p.f)*f,el=document.getElementById('foodDetailTotals');if(el)el.textContent=`${Math.round(k)} kcal · P ${fmt(pr)} g · C ${fmt(c)} g · G ${fmt(fa)} g`}
@@ -2826,7 +2872,7 @@ function openExerciseMenu(idx){
   const ex=active?.exercises[idx];if(!ex)return;exMenuIdx=idx;
   const vis=visibleExerciseIdx(),p=vis.indexOf(idx);
   document.getElementById('exMenuTitle').textContent=ex.name;
-  document.getElementById('exMenuBody').innerHTML=`<div style="display:grid;gap:8px"><button class="btn secondary" type="button" ${p<=0?'disabled':''} onclick="exMenuMove(-1)">↑ Subir ejercicio</button><button class="btn secondary" type="button" ${p>=vis.length-1?'disabled':''} onclick="exMenuMove(1)">↓ Bajar ejercicio</button><button class="btn secondary" type="button" onclick="exMenuReplace()">Reemplazar ejercicio</button><button class="btn danger" type="button" onclick="exMenuDelete()">Eliminar ejercicio</button></div>`;
+  document.getElementById('exMenuBody').innerHTML=`<div style="display:grid;gap:8px"><button class="btn secondary" type="button" ${p<=0?'disabled':''} onclick="exMenuMove(-1)">↑ Subir ejercicio</button><button class="btn secondary" type="button" ${p>=vis.length-1?'disabled':''} onclick="exMenuMove(1)">↓ Bajar ejercicio</button><button class="btn secondary" type="button" onclick="repeatPreviousExercise(exMenuIdx)">Repetir cargas anteriores</button><button class="btn secondary" type="button" onclick="addSet(exMenuIdx,'warmup');closeSheet('exMenuModal');renderActiveWorkout()">+ Añadir calentamiento</button><button class="btn secondary" type="button" onclick="startRestFor(exMenuIdx);closeSheet('exMenuModal')">Iniciar descanso</button><button class="btn secondary" type="button" onclick="changeExRest(exMenuIdx,-15)">Reducir descanso 15 s</button><button class="btn secondary" type="button" onclick="changeExRest(exMenuIdx,15)">Aumentar descanso 15 s</button><button class="btn secondary" type="button" onclick="showExerciseAdvice(exMenuIdx);closeSheet('exMenuModal')">Sugerencia de progresión</button><button class="btn secondary" type="button" onclick="openExerciseDetail(active.exercises[exMenuIdx].name);closeSheet('exMenuModal')">Ver historial y progresión</button><button class="btn secondary" type="button" onclick="exMenuReplace()">Reemplazar ejercicio</button><button class="btn danger" type="button" onclick="exMenuDelete()">Eliminar ejercicio</button></div>`;
   openSheet('exMenuModal');
 }
 function exMenuMove(dir){
@@ -2974,9 +3020,9 @@ navigator.serviceWorker?.addEventListener('controllerchange',renderPushDiagV116)
 
 // ---- JOS Fit v1.17 · presentación, check-in rápido y experiencia de registro ----
 function v117Remaining(value,target,unit){
-  const delta=Math.round((num(target)-num(value))*10)/10;
-  if(delta>=0)return {text:`Restan ${fmt(delta)} ${unit}`,extra:false};
-  return {text:`+${fmt(Math.abs(delta))} ${unit} extra`,extra:true};
+  const delta=Math.round((num(target)-num(value))*10)/10,formatted=new Intl.NumberFormat('es-MX',{maximumFractionDigits:1}).format(Math.abs(delta));
+  if(delta>=0)return {text:`Restan ${formatted} ${unit}`,extra:false};
+  return {text:`+${formatted} ${unit} extra`,extra:true};
 }
 function setV117Remain(id,value,target,unit){
   const el=document.getElementById(id);if(!el)return;
@@ -3269,28 +3315,149 @@ renderAll=function renderAll(){
 const _renderHome_v122=renderHome;renderHome=function(){_renderHome_v122();const d=data.profile,day=DAY_NAMES[new Date().getDay()],split=d.weeklyPlanMap?.[day];const desc=document.getElementById('homePlanDesc');if(desc&&d.onboardingComplete&&split){const why=split==='Push'?'pecho, hombros y tríceps':split==='Pull'?'espalda y bíceps':split==='Legs'?'piernas':split==='Upper'?'tren superior':split==='Lower'?'tren inferior':'cuerpo completo';desc.textContent=`Tu plan recomendado: ${split} = ${why}. ${d.trainingRecommendation||'Según tu experiencia, disponibilidad y tiempo.'}`;}}
 const _renderNutrition_v122=renderNutrition;renderNutrition=function(){_renderNutrition_v122();const note=document.getElementById('nutritionEnergyNote');if(note&&!note.textContent.includes('estimada'))note.textContent+=' Meta estimada desde tu perfil; se calibra con la tendencia de peso y registros.';}
 function filterCustomRoutineExercises(){const q=(document.getElementById('customRoutineSearch')?.value||'').toLocaleLowerCase('es-MX'),g=document.getElementById('customRoutineMuscle')?.value||'';document.querySelectorAll('#customRoutineEditorList .routine-editor-row').forEach(row=>{const name=row.dataset.routineExercise||row.textContent||'',okName=name.toLocaleLowerCase('es-MX').includes(q),okGroup=!g||row.textContent.toLocaleLowerCase('es-MX').includes(g.toLocaleLowerCase('es-MX'));row.style.display=okName&&okGroup?'':'none'})}
-function markBackupReminder(){const n=new Date();localStorage.setItem('josfit_last_backup_reminder',n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'))}
+function markBackupReminder(){const n=new Date();localStorage.setItem('josfit_last_backup_reminder',n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'));localStorage.setItem('josfit_backup_reminder_at',n.toISOString())}
 function openLocalInfo(){openSheet('localInfoModal')}
-function maybeShowBackupReminder(){const box=document.getElementById('backupReminder');if(!box)return;const key='josfit_last_backup_reminder',last=localStorage.getItem(key),now=new Date(),month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');if(last!==month){box.innerHTML='<strong>Respaldo mensual recomendado</strong><p>Exporta una copia para conservar tus datos si cambias de dispositivo.</p><button class="btn secondary small" type="button" onclick="exportData();markBackupReminder()">Exportar ahora</button>'}}
+function maybeShowBackupReminder(){const box=document.getElementById('backupReminder');if(!box)return;const backup=localStorage.getItem('josfit_last_backup_at'),reminder=localStorage.getItem('josfit_backup_reminder_at'),now=Date.now(),age=backup?Math.floor((now-new Date(backup).getTime())/86400000):null,reminderAge=reminder?Math.floor((now-new Date(reminder).getTime())/86400000):null,due=age===null||!Number.isFinite(age)||age>=14||reminderAge===null||reminderAge>=14;if(due){const status=age===null?'Aún no has exportado un respaldo':`Último respaldo: hace ${age} día${age===1?'':'s'}`;box.innerHTML=`<strong>Respaldo recomendado</strong><p>Los datos viven en este dispositivo. Exporta una copia al menos cada 14 días.</p><p class="tiny">${status}</p><button class="btn secondary small" type="button" onclick="exportData();markBackupReminder()">Exportar ahora</button>`}}
 function openGlossaryTerm(term){openGlossary();setTimeout(()=>{const rows=[...document.querySelectorAll('#glossaryContent details')],el=rows.find(x=>x.querySelector('summary')?.textContent.toLowerCase().includes(term.toLowerCase()));if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});}},100)}
 
 
-let josExampleMode=false,josRealData=null;const _storageSetItem=Storage.prototype.setItem,_storageRemoveItem=Storage.prototype.removeItem;Storage.prototype.setItem=function(k,v){if(josExampleMode)return;return _storageSetItem.call(this,k,v)};Storage.prototype.removeItem=function(k){if(josExampleMode)return;return _storageRemoveItem.call(this,k)};
+let josExampleMode=false,josRealData=null;
 function targetSafetyMessage(weight,goalWeight,days=84){const w=Number(weight),g=Number(goalWeight);if(!(w>0&&g>0&&g<w))return '';const h=num(data.profile.heightCm)/100,bmi=h>0?g/(h*h):null,rate=((w-g)/(Math.max(1,days)/7))/w*100,flags=[];if(bmi!==null&&bmi<18.5)flags.push('el peso objetivo implicaría un IMC inferior a 18.5');if(rate>1)flags.push('la pérdida estimada superaría ~1% del peso por semana');return flags.length?'Atención: '+flags.join(' y ')+'. Considera ajustar el objetivo. ¿Deseas continuar?':''}
 function confirmTargetSafety(w,g,d){const m=targetSafetyMessage(w,g,d);return !m||confirm(m)}
 function enterExampleMode(){if(josExampleMode)return;josRealData=data;josExampleMode=true;const demo=structuredClone(data),date=today();demo.profile={...demo.profile,nickname:'Ejemplo',onboardingComplete:true,weight:70,goalWeight:68,calories:2200,protein:140};demo.days[date]={...(demo.days[date]||{}),meals:[{name:'Avena con leche',type:'Desayuno',grams:60,kcal:230,p:9,c:39,f:4},{name:'Pollo con arroz',type:'Comida',grams:1,kcal:620,p:48,c:72,f:12}],check:{date,weight:70,sleep:7.5,steps:8500}};demo.checks=[...(demo.checks||[]),{date,weight:70,sleep:7.5,steps:8500}];demo.workouts=[...(demo.workouts||[]),{date,duration:3600,split:'Full Body',exercises:[{name:'Sentadilla',sets:[{done:true,type:'working',weight:40,reps:10}]}]}];data=demo;const b=document.createElement('div');b.id='josExampleBanner';b.innerHTML='<strong>Modo ejemplo · datos ficticios</strong><button type="button" class="btn small" onclick="exitExampleMode()">Salir del ejemplo</button>';b.style.cssText='position:sticky;top:0;z-index:9999;background:#173c60;color:white;padding:10px 14px;display:flex;justify-content:space-between';document.body.prepend(b);renderAll();go('home')}
 function exitExampleMode(){if(!josExampleMode)return;data=josRealData;josRealData=null;josExampleMode=false;document.getElementById('josExampleBanner')?.remove();renderAll();toast('Volviste a tus datos reales')}
 const _saveV122=save;save=function(options={}){if(josExampleMode){if(options.render!==false)renderAll();return}return _saveV122(options)}
-function addExampleModeButton(){const home=document.getElementById('home');if(!home||document.getElementById('josExampleBtn'))return;const b=document.createElement('button');b.id='josExampleBtn';b.className='btn secondary small';b.textContent='Ver ejemplo';b.onclick=enterExampleMode;home.querySelector('.heading')?.insertAdjacentElement('afterend',b)}
+function addExampleModeButton(){const home=document.getElementById('home');if(!home||document.getElementById('josExampleBtn'))return;const b=document.createElement('button');b.id='josExampleBtn';b.className='btn secondary small';b.textContent='Ver ejemplo';b.onclick=enterExampleMode;home.querySelector('#homeStartBtn')?.insertAdjacentElement('afterend',b)}
 function addGlossaryHelpButtons(){const terms=['RIR','RPE','1RM','Push','Pull','Legs','Upper / Lower','Mifflin–St Jeor','NEAT','e1RM'];document.querySelectorAll('label,h2,h3,.hint,.tiny,p,small').forEach(el=>{if(el.dataset.glossaryDone||el.closest('button'))return;const term=terms.find(t=>(el.textContent||'').toLowerCase().includes(t.toLowerCase()));if(!term)return;el.dataset.glossaryDone='1';const b=document.createElement('button');b.type='button';b.className='glossary-help';b.textContent='?';b.title='Ayuda: '+term;b.onclick=()=>openGlossaryTerm(term);el.append(' ',b)})}
 function updateRestLayout(){const visible=!!document.querySelector('.rest-banner:not(.hide),#restBanner:not(.hide)');document.querySelectorAll('.page').forEach(el=>el.style.paddingBottom=visible?'calc(190px + env(safe-area-inset-bottom))':'calc(112px + env(safe-area-inset-bottom))');const t=document.getElementById('toast');if(t)t.style.bottom='calc(112px + env(safe-area-inset-bottom))'}
 const _renderAllV122=renderAll;renderAll=function(){_renderAllV122();addGlossaryHelpButtons();updateRestLayout()}
 
 initPush();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const appWorkerPath=`/jos-fit/OneSignalSDKWorker.js?appId=${ONESIGNAL_APP_ID}&sdkVersion=160900`;window.addEventListener('load',()=>navigator.serviceWorker.register(appWorkerPath,{scope:'/jos-fit/'}).catch(err=>console.warn('Service Worker no disponible',err)))}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const appBase=new URL('./',location.href),workerUrl=new URL('OneSignalSDKWorker.js',appBase);workerUrl.searchParams.set('appId',ONESIGNAL_APP_ID);workerUrl.searchParams.set('sdkVersion','160900');window.addEventListener('load',()=>navigator.serviceWorker.register(workerUrl.href,{scope:appBase.pathname}).catch(err=>console.warn('Service Worker no disponible',err)))}
 renderInitial();addExampleModeButton();addGlossaryHelpButtons();
 maybeShowBackupReminder();
 loadMexicanFoodCatalog();
+
+// JOS Fit v1.24 — hardening, accesibilidad y sesión enfocada
+(function(){
+  const _renderActiveWorkoutQuality=renderActiveWorkout;
+  function applyWorkoutFocus(){
+    const cards=[...document.querySelectorAll('#activeExercises .exercise-card')];
+    if(!cards.length)return;
+    const firstOpen=cards.findIndex(card=>{const count=card.querySelector('.exercise-set-count')?.textContent||'0/0';const [done,total]=count.split('/').map(Number);return total>0&&done<total});
+    cards.forEach((card,index)=>{
+      card.dataset.exerciseIndex=String(index);
+      let toggle=card.querySelector('.focus-toggle');
+      if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.className='btn ghost small focus-toggle';toggle.textContent='Expandir';toggle.setAttribute('aria-expanded','false');card.querySelector('.exercise-top')?.append(toggle)}
+      const shouldCollapse=firstOpen>=0&&index!==firstOpen&&!card.dataset.userExpanded;
+      card.classList.toggle('focus-collapsed',shouldCollapse);
+      toggle.textContent=shouldCollapse?'Expandir':'Plegar';
+      toggle.setAttribute('aria-expanded',String(!shouldCollapse));
+      toggle.onclick=()=>{card.dataset.userExpanded=card.classList.contains('focus-collapsed')?'1':'';card.classList.toggle('focus-collapsed');toggle.textContent=card.classList.contains('focus-collapsed')?'Expandir':'Plegar';toggle.setAttribute('aria-expanded',String(!card.classList.contains('focus-collapsed')))};
+    });
+  }
+  renderActiveWorkout=function(){_renderActiveWorkoutQuality();applyWorkoutFocus();syncTrainingChrome()};
+  const _updateSetQuality=updateSet;
+  updateSet=function(exIdx,setIdx,field,value){
+    if(field==='weight'&&String(value).trim()!==''&&(!Number.isFinite(Number(value))||Number(value)<0||Number(value)>1000)){toast('El peso debe estar entre 0 y 1,000 kg');return}
+    if(field==='reps'&&(!Number.isFinite(Number(value))||Number(value)<1||Number(value)>100)){toast('Las repeticiones deben estar entre 1 y 100');return}
+    _updateSetQuality(exIdx,setIdx,field,value);
+    if(active)applyWorkoutFocus();
+  };
+  const _toggleSetQuality=toggleSet;
+  toggleSet=function(exIdx,setIdx){
+    const set=active?.exercises?.[exIdx]?.sets?.[setIdx];
+    if(set&&!set.done){
+      const weight=Number(set.weight),reps=Number(set.reps);
+      if(!Number.isFinite(weight)||weight<0||weight>1000||!Number.isInteger(reps)||reps<1||reps>100){toast('Revisa la serie: peso 0–1,000 kg y repeticiones 1–100');return}
+    }
+    _toggleSetQuality(exIdx,setIdx);applyWorkoutFocus();
+  };
+  window.repeatPreviousExercise=function(idx){
+    const ex=active?.exercises?.[idx];if(!ex)return;closeSheet('exMenuModal');
+    const previous=getWorkoutPrevious(ex.name);
+    if(!previous?.sets?.length){toast('Aún no hay una sesión anterior para este ejercicio');return}
+    const targets=ex.sets.filter(set=>set.type!=='warmup');
+    const source=previous.sets.filter(set=>set.type!=='warmup');
+    targets.forEach((set,i)=>{if(source[i]){set.weight=source[i].weight;set.reps=source[i].reps;set.done=false}});
+    save({render:false});renderActiveWorkout();toast('Cargas y repeticiones anteriores copiadas');
+  };
+  // Accesibilidad: nombre accesible de respaldo en campos dinámicos.
+  function labelUnlabelledFields(root=document){
+    root.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(el=>{
+      if(el.labels?.length||el.getAttribute('aria-label')||el.getAttribute('aria-labelledby'))return;
+      const hint=el.getAttribute('placeholder')||el.name||el.id||el.type||'Campo';
+      el.setAttribute('aria-label',hint.replace(/([A-Z])/g,' $1').replace(/[_-]/g,' ').trim());
+    });
+  }
+  labelUnlabelledFields();
+  new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){labelUnlabelledFields(n);labelUnlabelledFields(n)}}))).observe(document.body,{childList:true,subtree:true});
+  // La pestaña Entrenar conserva el acceso a la barra de sesión sin duplicar el cronómetro de descanso.
+  function syncTrainingChrome(){
+    const training=document.getElementById('training')?.classList.contains('active')&&!!active;
+    document.body.classList.toggle('jf-training-active',!!training);
+    document.getElementById('sessionBar')?.classList.toggle('jf-training-session',!!training);
+  }
+  const style=document.createElement('style');style.textContent=`
+#sessionBar.jf-training-session{padding:5px 8px;border-radius:12px;bottom:calc(76px + env(safe-area-inset-bottom));}
+#sessionBar.jf-training-session .sb-row{min-height:26px}
+#sessionBar.jf-training-session .sb-row .tiny{font-size:10px}
+#sessionBar.jf-training-session .rest-banner{margin:2px 0 0;padding:4px 8px;gap:6px}
+#sessionBar.jf-training-session .rest-banner strong{font-size:16px}
+#sessionBar.jf-training-session .rest-banner .actions{gap:4px}
+#sessionBar.jf-training-session .rest-banner .btn{min-height:32px;padding:3px 7px;font-size:11px}
+body.jf-training-active #activeWorkoutPanel .workout-top{display:none}
+body.jf-training-active .main{padding-bottom:150px!important}
+`;document.head.append(style);
+  document.addEventListener('click',e=>{if(e.target.closest('.nav-btn'))setTimeout(syncTrainingChrome,0)});
+  const _goTrainingChrome=go;
+  go=function(id){_goTrainingChrome(id);syncTrainingChrome()};
+  syncTrainingChrome();
+  // CTA de inicio siempre visible antes de la lista de rutinas.
+  function ensureStartWorkoutCTA(){
+    const picker=document.getElementById('trainingPicker');if(!picker)return;
+    let cta=document.getElementById('jfStartWorkoutTop');
+    if(!cta){cta=document.createElement('button');cta.id='jfStartWorkoutTop';cta.type='button';cta.className='btn block';cta.style.margin='0 0 14px';cta.onclick=()=>startWorkout();picker.prepend(cta)}
+    cta.textContent=`Comenzar sesión ${selectedSplit||'Push'}`;
+    cta.hidden=!!active;
+  }
+  const _renderTrainingQuality=renderTraining;
+  renderTraining=function(){_renderTrainingQuality();ensureStartWorkoutCTA();};
+  ensureStartWorkoutCTA();
+  // Evitar que el toast quede anclado abajo por estilos inline heredados.
+  if(typeof updateRestLayout==='function'){
+    const _updateRestLayoutQuality=updateRestLayout;
+    updateRestLayout=function(){_updateRestLayoutQuality();const t=document.getElementById('toast');if(t){t.style.bottom='auto';t.style.top='calc(72px + env(safe-area-inset-top))'}};
+    updateRestLayout();
+  }
+  // Metas estimadas no deben presentarse como datos personalizados si se omitió el perfil.
+  function clearUnconfiguredTargets(){
+    if(data?.profile?.onboardingComplete)return;
+    const t=totals(currentDay().meals);
+    const values=[['nutritionKcal',Math.round(t.k),'kcal'],['nutritionProtein',fmt(t.p),'g'],['nutritionCarbs',fmt(t.c),'g'],['nutritionFat',fmt(t.f),'g']];
+    values.forEach(([id,value,unit])=>{const el=document.getElementById(id);if(el)el.innerHTML=`${value} <small>/ — ${unit}</small>`});
+    ['nutritionCalBar','nutritionProteinBar','nutritionCarbsBar','nutritionFatBar'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.width='0%'});
+    ['nutritionCalRemain','nutritionProteinRemain','nutritionCarbsRemain','nutritionFatRemain'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=''});
+    const note=document.getElementById('nutritionEnergyNote');if(note)note.textContent='Completa tu perfil para calcular metas personalizadas. No se muestran objetivos supuestos.';
+  }
+  const _renderNutritionQuality=renderNutrition;
+  renderNutrition=function(){_renderNutritionQuality();clearUnconfiguredTargets()};
+  // Backup metadata is local and does not transmit data.
+  const lastBackup=localStorage.getItem('josfit_last_backup_at');
+  window.markBackupReminder=function(){localStorage.setItem('josfit_last_backup_at',new Date().toISOString());localStorage.setItem('josfit_last_backup_reminder',new Date().toISOString().slice(0,7))};
+  const _exportDataQuality=exportData;
+  exportData=function(){_exportDataQuality();try{localStorage.setItem('josfit_last_backup_at',new Date().toISOString())}catch(e){}};
+  window.josFitBackupAgeDays=function(){const raw=localStorage.getItem('josfit_last_backup_at');if(!raw)return null;const d=new Date(raw);return Number.isFinite(d.getTime())?Math.floor((Date.now()-d.getTime())/86400000):null};
+  if('serviceWorker' in navigator){
+    let controllerAtStart=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!controllerAtStart){controllerAtStart=true;return}
+      const t=document.getElementById('toast');if(!t)return;
+      t.textContent='Nueva versión disponible · toca aquí para actualizar';t.classList.add('show');t.style.cursor='pointer';t.onclick=()=>location.reload();
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
