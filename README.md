@@ -1,60 +1,32 @@
-# JOS Fit PWA v1.24
+# JOS Fit PWA v1.25 — candidata de estabilización
 
-Release candidate prepared from the user-provided `JOS_Fit_PWA_v1_23_fix_navegacion_v2(1).zip` after applying the findings in the UX/UI and technical audit dated 1 December 2026.
+Construida sobre la candidata v1.24 y la auditoría UX/UI/técnica del 1 de diciembre de 2026. Esta versión corrige la regresión crítica de avisos y atiende los hallazgos pendientes de la segunda auditoría.
 
-## Data and compatibility safeguards
+## Protección de datos
+- Conserva la clave `josfit_v01_data`; no borra ni migra los registros existentes.
+- Mantiene el modo ejemplo en memoria, respaldos antes de importar/restablecer y restauración del último estado guardado si falla una escritura.
+- No modifica el App ID de OneSignal ni envía datos personales a servicios nuevos.
 
-- Preserves the existing `localStorage` key: `josfit_v01_data`.
-- Does not clear or migrate user data.
-- Does not change the OneSignal App ID or existing OneSignal configuration values.
-- Example mode no longer patches `Storage.prototype`; demo data remains in memory.
-- If local storage writes fail, the app restores the last successfully persisted state and reports the failure.
-- JSON import now asks for confirmation, downloads a backup first, and validates additional nested structures and numeric profile values.
-- Full data reset now offers a backup download before deletion.
+## Cambios v1.25
+- Toast: eliminado el `bottom` heredado que estiraba el aviso hasta ocupar gran parte de la pantalla; posición superior única y `pointer-events:none` incluso al mostrarse.
+- Sesión: cinta compacta de una línea en todas las pestañas con cronómetro y descanso; controles de descanso −15 s, +15 s y Omitir dentro del panel expandido.
+- OneSignal: `path`, `serviceWorkerPath` y `scope` se calculan desde la ruta real de la app; el worker importa `sw.js?v=1.25`.
+- Accesibilidad: tipografía CSS inferior a 12 px elevada a 12 px, objetivos de botones principales de al menos 44 px, foco visible y movimiento reducido.
+- Espaciado: eliminado el padding dinámico excesivo por descanso; reserva inferior reducida y adaptada cuando existe sesión.
+- Nutrición: filas de KPIs con alturas y alineación uniformes.
+- Versión coherente en manifest, caché, pie y documentación.
 
-## Fixes and improvements
+## Validación realizada en esta entrega
+- Revisión estática de reglas toast: una única posición superior efectiva, sin regla `bottom` heredada ni captura de toques.
+- Revisión estática de OneSignal: no quedan rutas `/jos-fit` codificadas; worker local actualizado a `v1.25`.
+- Verificación de sintaxis JavaScript de `index.html` y `sw.js`.
+- Validación estructural de HTML y duplicados de ID.
+- Se conserva el catálogo de alimentos, visuales de ejercicios, iconos, manifest y datos locales.
 
-### Navigation and updates
-- Fixed the extra closing `</div>` that moved four tabs outside `main.main`.
-- Simplified tab switching and renders the active page instead of rebuilding every page on every tab change.
-- Resets scroll once after tab changes.
-- Service worker uses a network-first strategy for navigations and `index.html`, with cached fallback for offline use.
-- Added a user-facing update notice when a new service worker takes control.
-- OneSignal worker URL and scope are derived from the current app path instead of a hard-coded `/jos-fit/`.
-- Updated app/cache/manifest/footer version to v1.24.
+## Pendiente antes de publicar
+- Prueba interactiva en Chromium de toast, cambio de pestañas, sesión contraída/expandida, descanso y teclado.
+- Prueba en Safari iPhone y PWA instalada: áreas seguras, teclado, cámara, push, vibración y temporizador con pantalla bloqueada.
+- Validar OneSignal en la ruta de staging real; no se afirma que el proveedor externo haya sido probado.
+- Comparar respaldo y restauración de datos reales en un dispositivo de pruebas.
 
-### Session and training
-- Added weight and repetition bounds: 0–1,000 kg and 1–100 reps, with validation before changing a set or completing it.
-- Added a visible start-session action at the top of the routine picker.
-- Compact session/rest bar while training; hides the duplicate elapsed timer in the workout header.
-- Moved secondary exercise actions into the exercise menu and removed the duplicate progression actions from the card.
-- Added focus mode: the first incomplete exercise remains expanded; other exercises can be expanded manually.
-- Added a one-tap option to copy the previous exercise's loads and reps.
-- Increased the set-completion control to 44×44 px.
-
-### Accessibility and visual polish
-- Added accessible-name fallbacks to dynamically rendered form fields.
-- Increased small text to a 12 px minimum and improved touch targets.
-- Added visible keyboard focus and reduced-motion support.
-- Moved toast notifications to the top of the viewport.
-- Reduced excess bottom spacing and use `100dvh`.
-- Improved nutrition KPI card alignment and number formatting.
-- Moved the example-mode action into the Plan de hoy card.
-- Reworded the first-use guide so its third step remains meaningful after dismissing the guide.
-- Removed duplicate IDs from the obsolete food-detail template.
-- Backup reminder now uses a 14-day interval and reports the last export age.
-
-## Verification performed
-
-- JavaScript syntax check (`node --check`) for `index.html` inline script.
-- JavaScript syntax check (`node --check`) for `sw.js`.
-- Static HTML parse: all five tabs (`home`, `training`, `nutrition`, `progress`, `profile`) are children of `main.main`.
-- Static duplicate-ID check: no duplicate IDs in the parsed static HTML.
-- Confirmed the old `Storage.prototype` patch and hard-coded `/jos-fit/OneSignalSDKWorker.js` registration are absent.
-
-## Not completed / requires external verification
-
-- A real iPhone Safari and installed-PWA test is still required for safe-area behavior, keyboard overlap, push notifications, camera scanning, vibration, and the rest timer with the screen locked.
-- Chromium runtime smoke testing could not be executed in this environment because browser navigation was blocked by the sandbox. The audit's original Chromium measurements are not represented as a new test.
-- The proposed AI food-entry feature is not included: it requires a server-side API proxy, privacy notice and explicit consent. No API key is placed in the client.
-- The app was not deployed. Upload this candidate to a staging path and verify backup/restore before replacing the live PWA.
+La IA para registrar alimentos sigue fuera de alcance: requiere backend, consentimiento explícito y aviso de privacidad.
