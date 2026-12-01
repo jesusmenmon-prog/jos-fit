@@ -1,37 +1,34 @@
-# JOS Fit PWA v1.25.1 — candidata de estabilización
+# JOS Fit PWA v1.26 — hotfix de integridad del catálogo
 
-Construida sobre la candidata v1.24 y la auditoría UX/UI/técnica del 1 de diciembre de 2026. Esta versión corrige la regresión crítica de avisos y atiende los hallazgos pendientes de la segunda auditoría.
+Construida sobre `v1.25.1_hotfix`. Esta entrega se limita al manejo de alimentos comerciales y a la invalidación de caché de la aplicación.
 
-## Protección de datos
-- Conserva la clave `josfit_v01_data`; no borra ni migra los registros existentes.
-- Mantiene el modo ejemplo en memoria, respaldos antes de importar/restablecer y restauración del último estado guardado si falla una escritura.
-- No modifica el App ID de OneSignal ni envía datos personales a servicios nuevos.
+## Cambios v1.26
+- Open Food Facts por búsqueda: ahora solo se aceptan productos con calorías, proteína, carbohidratos y grasa explícitamente disponibles y numéricamente válidos por 100 g.
+- Se elimina la conversión implícita de carbohidratos o grasa ausentes a `0`; esos productos no se importan como si el valor fuese cero.
+- Consulta por código de barras: valida presencia y validez de los cuatro valores principales antes de guardar un producto.
+- Los productos de Open Food Facts reciben un identificador estable `off:<código>` cuando el código está disponible.
+- Se conserva la procedencia (`Open Food Facts`), licencia declarada (`ODbL-1.0`) y calidad (`etiqueta_reportada`) en la caché local.
+- Se incrementa el nombre de caché del Service Worker a `josfit-pwa-v1-26` para que se sustituya el app shell anterior al instalar esta versión.
 
-## Cambios v1.25
-- Toast: eliminado el `bottom` heredado que estiraba el aviso hasta ocupar gran parte de la pantalla; posición superior única y `pointer-events:none` incluso al mostrarse.
-- Sesión: cinta compacta de una línea en todas las pestañas con cronómetro y descanso; controles de descanso −15 s, +15 s y Omitir dentro del panel expandido.
-- OneSignal: `path`, `serviceWorkerPath` y `scope` se calculan desde la ruta real de la app; el worker importa `sw.js?v=1.25`.
-- Accesibilidad: tipografía CSS inferior a 12 px elevada a 12 px, objetivos de botones principales de al menos 44 px, foco visible y movimiento reducido.
-- Espaciado: eliminado el padding dinámico excesivo por descanso; reserva inferior reducida y adaptada cuando existe sesión.
-- Nutrición: filas de KPIs con alturas y alineación uniformes.
-- Versión coherente en manifest, caché, pie y documentación.
+## Protección de datos y alcance
+- Se conserva `localStorage` con la clave `josfit_v01_data`.
+- No se cambian los IDs ni el contenido de los 510 alimentos genéricos existentes.
+- No se cambia el formato de las comidas históricas.
+- No se modifica `OneSignalSDKWorker.js`, el App ID, ni la configuración de OneSignal.
+- No se añaden dependencias externas ni se cambia el diseño visual.
 
-## Validación realizada en esta entrega
-- Revisión estática de reglas toast: una única posición superior efectiva, sin regla `bottom` heredada ni captura de toques.
-- Revisión estática de OneSignal: no quedan rutas `/jos-fit` codificadas; worker local actualizado a `v1.25`.
-- Verificación de sintaxis JavaScript de `index.html` y `sw.js`.
-- Validación estructural de HTML y duplicados de ID.
-- Se conserva el catálogo de alimentos, visuales de ejercicios, iconos, manifest y datos locales.
+## Validaciones realizadas
+- Los 510 registros del catálogo original permanecen intactos.
+- Los 510 IDs son únicos.
+- Los cuatro macronutrientes principales están presentes en todos los registros genéricos actuales.
+- El análisis por nombre normalizado identifica 47 grupos repetidos que involucran 156 registros. Se documentan como candidatos a revisión; no se fusionan automáticamente porque pueden representar estados o preparaciones diferentes.
+- La sintaxis del JavaScript inline de `index.html` pasa `node --check`.
 
-## Pendiente antes de publicar
-- Prueba interactiva en Chromium de toast, cambio de pestañas, sesión contraída/expandida, descanso y teclado.
-- Prueba en Safari iPhone y PWA instalada: áreas seguras, teclado, cámara, push, vibración y temporizador con pantalla bloqueada.
-- Validar OneSignal en la ruta de staging real; no se afirma que el proveedor externo haya sido probado.
-- Comparar respaldo y restauración de datos reales en un dispositivo de pruebas.
+## Limitaciones y pruebas pendientes
+- No se amplía todavía el catálogo más allá de los 510 registros existentes.
+- La búsqueda comercial puede devolver menos resultados porque ahora excluye productos con información nutricional incompleta; esto es intencional para evitar registrar falsos ceros.
+- Se requiere prueba manual en navegador y PWA instalada, incluyendo búsqueda OFF, escaneo EAN/UPC, uso offline, actualización desde v1.25.1 y conservación de datos reales.
+- La licencia y los datos de Open Food Facts deben revisarse antes de redistribuir bases derivadas o realizar importaciones masivas.
 
-La IA para registrar alimentos sigue fuera de alcance: requiere backend, consentimiento explícito y aviso de privacidad.
-
-## Hotfix del aviso de actualización
-- El mensaje de nueva versión ya no queda permanente: desaparece a los 8 segundos.
-- Se limita a una tarjeta compacta que no puede crecer hasta ocupar la pantalla; tocarla recarga la aplicación.
-- Esta corrección requiere desplegar los archivos actualizados y recargar la PWA para sustituir el HTML antiguo en caché.
+## Próxima etapa recomendada
+Auditar individualmente los 47 grupos repetidos, sin borrar ni renombrar IDs históricos; después ampliar el catálogo por lotes con procedencia, licencia y control nutricional.

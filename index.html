@@ -428,7 +428,7 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){min-height:44px;d
 <div id="v113Strength"></div>
 <div id="v113SuppProfile"></div>
 <div class="card" style="margin-top:12px"><button class="btn secondary block" onclick="reopenTutorial()">Ver tutorial</button></div>
-<div class="footnote">JOS Fit PWA v1.25.1</div>
+<div class="footnote">JOS Fit PWA v1.26</div>
 </section>
 </main>
 <div class="session-bar hide" id="sessionBar"><div class="sb-row"><div onclick="go('training')" style="flex:1;min-width:0"><span class="tiny">SESIÓN</span> <strong id="barSession">00:00</strong><strong id="jfRestInline" class="jf-rest-inline hide"> · DESCANSO <span id="jfRestInlineTime">01:30</span></strong></div><button aria-label="Expandir controles de sesión" aria-expanded="false" class="btn ghost small" onclick="toggleSessionBar()">＋</button></div><div class="rest-banner hide" id="restBanner"><div><div class="tiny" id="restLabel">DESCANSO</div><strong id="restTimer" onclick="editRestTime()" title="Toca para ajustar el tiempo">01:30</strong></div><div class="actions" style="margin:0"><button class="btn secondary small" onclick="adjustRest(-15)">−15s</button><button class="btn secondary small" onclick="adjustRest(15)">+15s</button><button class="btn small" onclick="stopRest()">Omitir</button></div></div></div>
@@ -1351,9 +1351,11 @@ async function searchFoodOFF(){
     const url=`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,nutriments,code,quantity`;
     const response=await fetch(url,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);
     const result=await response.json();const products=(result.products||[]).filter(p=>p.product_name&&p.nutriments).map(p=>{
-      const n=p.nutriments||{};let kcal=Number(n['energy-kcal_100g']);if(!Number.isFinite(kcal)){const kj=Number(n.energy_100g);kcal=Number.isFinite(kj)?kj/4.184:NaN;}
-      const protein=Number(n.proteins_100g),rawCarbs=n.carbohydrates_100g,rawFat=n.fat_100g,carbsMissing=rawCarbs===undefined||rawCarbs===null||String(rawCarbs).trim()==='',fatMissing=rawFat===undefined||rawFat===null||String(rawFat).trim()==='',carbs=carbsMissing?0:Number(rawCarbs),fat=fatMissing?0:Number(rawFat);if(!Number.isFinite(kcal)||kcal<0||!Number.isFinite(protein)||protein<0||(!carbsMissing&&(!Number.isFinite(carbs)||carbs<0))||(!fatMissing&&(!Number.isFinite(fat)||fat<0)))return null;
-      return {name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code:p.code||'',quantity:p.quantity||'',kcal,p:protein,c:carbs,f:fat,review:carbsMissing||fatMissing};
+      const n=p.nutriments||{};const rawKcal=n['energy-kcal_100g'],rawKj=n.energy_100g,rawProtein=n.proteins_100g,rawCarbs=n.carbohydrates_100g,rawFat=n.fat_100g;
+      const hasValue=v=>v!==undefined&&v!==null&&String(v).trim()!=='';let kcal=hasValue(rawKcal)?Number(rawKcal):NaN;if(!Number.isFinite(kcal)&&hasValue(rawKj)){const kj=Number(rawKj);kcal=Number.isFinite(kj)?kj/4.184:NaN;}
+      const protein=hasValue(rawProtein)?Number(rawProtein):NaN,carbs=hasValue(rawCarbs)?Number(rawCarbs):NaN,fat=hasValue(rawFat)?Number(rawFat):NaN;
+      if(![kcal,protein,carbs,fat].every(v=>Number.isFinite(v)&&v>=0))return null;
+      const code=String(p.code||'');return {id:code?'off:'+code:'',name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code,quantity:p.quantity||'',kcal,p:protein,c:carbs,f:fat,source:{name:'Open Food Facts',license:'ODbL-1.0',url:'https://world.openfoodfacts.org/'},quality:'etiqueta_reportada'};
     }).filter(Boolean);
     products.forEach(p=>cacheFoodProduct(p,false));
     const base=findFoods(q),boxGroups=[...genericFoodGroups(base.generic),{label:'Tus frecuentes',items:base.frequent},{label:'Mis alimentos',items:base.created},{label:'Productos comerciales · Open Food Facts',items:products}];
@@ -1362,7 +1364,7 @@ async function searchFoodOFF(){
 }
 function cacheFoodProduct(product,persist=true){
   if(!product||!String(product.name||'').trim())return;if(!Array.isArray(data.foodCache))data.foodCache=[];
-  const clean={id:product.id||'',name:String(product.name).trim(),brand:String(product.brand||''),kind:product.kind||(product.brand?'commercial':'custom'),code:String(product.code||''),quantity:String(product.quantity||''),kcal:Math.max(0,num(product.kcal)),p:Math.max(0,num(product.p)),c:Math.max(0,num(product.c)),f:Math.max(0,num(product.f)),updatedAt:today()};
+  const clean={id:product.id||(product.code?'off:'+String(product.code):''),name:String(product.name).trim(),brand:String(product.brand||''),kind:product.kind||(product.brand?'commercial':'custom'),code:String(product.code||''),quantity:String(product.quantity||''),kcal:Math.max(0,num(product.kcal)),p:Math.max(0,num(product.p)),c:Math.max(0,num(product.c)),f:Math.max(0,num(product.f)),source:product.source||null,quality:product.quality||'usuario_verificado',updatedAt:today()};
   const key=foodNorm(clean.code||clean.name+'|'+clean.brand);const idx=data.foodCache.findIndex(p=>foodNorm(p.code||String(p.name||'')+'|'+(p.brand||''))===key);if(idx>=0)data.foodCache.splice(idx,1);
   data.foodCache.unshift(clean);if(data.foodCache.length>50)data.foodCache.length=50;if(persist)save({render:false});
 }
@@ -1413,8 +1415,8 @@ async function handleBarcode(code){
   try{
     const res=await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json?fields=product_name,brands,nutriments,code,quantity`,{headers:{Accept:'application/json'}});if(!res.ok)throw new Error('HTTP '+res.status);
     const json=await res.json(),p=json.product;
-    if(json.status===1&&p?.product_name&&p.nutriments){const n=p.nutriments;let kcal=Number(n['energy-kcal_100g']);if(!Number.isFinite(kcal)){const kj=Number(n.energy_100g);kcal=Number.isFinite(kj)?kj/4.184:NaN;}const vals=[kcal,Number(n.proteins_100g),Number(n.carbohydrates_100g),Number(n.fat_100g)];
-      if(vals.every(Number.isFinite)&&vals.every(v=>v>=0)){const product={name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code,quantity:p.quantity||'',kcal:vals[0],p:vals[1],c:vals[2],f:vals[3]};cacheFoodProduct(product);await closeBarcodeScanner();selectFood(product);document.getElementById('foodSearch').value=product.name;toast('Producto encontrado · guardado para uso offline');return;}
+    if(json.status===1&&p?.product_name&&p.nutriments){const n=p.nutriments,hasValue=v=>v!==undefined&&v!==null&&String(v).trim()!=='';let kcal=hasValue(n['energy-kcal_100g'])?Number(n['energy-kcal_100g']):NaN;if(!Number.isFinite(kcal)&&hasValue(n.energy_100g)){const kj=Number(n.energy_100g);kcal=Number.isFinite(kj)?kj/4.184:NaN;}const vals=[kcal,...['proteins_100g','carbohydrates_100g','fat_100g'].map(k=>hasValue(n[k])?Number(n[k]):NaN)];
+      if(vals.every(v=>Number.isFinite(v)&&v>=0)){const product={id:'off:'+code,name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code,quantity:p.quantity||'',kcal:vals[0],p:vals[1],c:vals[2],f:vals[3],source:{name:'Open Food Facts',license:'ODbL-1.0',url:'https://world.openfoodfacts.org/'},quality:'etiqueta_reportada'};cacheFoodProduct(product);await closeBarcodeScanner();selectFood(product);document.getElementById('foodSearch').value=product.name;toast('Producto encontrado · guardado para uso offline');return;}
       pendingBarcodeCode=code;foodPick={kind:'commercial',code,brand:p.brands||'Producto'};document.getElementById('foodName').value=p.product_name;await closeBarcodeScanner();toast('Producto encontrado sin macros completos: complétalos manualmente');return;
     }
     pendingBarcodeCode=code;foodPick={kind:'commercial',code};document.getElementById('foodName').value=`Producto ${code}`;await closeBarcodeScanner();toast('No está en Open Food Facts. Puedes agregarlo manualmente.');
@@ -3365,7 +3367,7 @@ renderInitial();addExampleModeButton();addGlossaryHelpButtons();
 maybeShowBackupReminder();
 loadMexicanFoodCatalog();
 
-// JOS Fit v1.25.1 — hotfix: aviso de actualización compacto y temporal (sobre v1.25)
+// JOS Fit v1.26 — hotfix de integridad del catálogo (sobre v1.25.1)
 (function(){
   const _renderActiveWorkoutQuality=renderActiveWorkout;
   function applyWorkoutFocus(){
