@@ -1,5 +1,5 @@
 // JOS Fit PWA — estrategia de actualización segura
-const CACHE_NAME='josfit-pwa-v1-26';
+const CACHE_NAME='josfit-pwa-v1-27';
 const APP_SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./foods-mx.json','./exercises-visuals.json'];
 const BARCODE_LIB='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await Promise.all(APP_SHELL.map(async resource=>{try{await cache.add(resource)}catch(error){console.warn('No se pudo cachear',resource,error)}}));try{await cache.add(BARCODE_LIB)}catch(error){console.warn('Lector de código no pudo pre-cachearse',error)}await self.skipWaiting()})()));

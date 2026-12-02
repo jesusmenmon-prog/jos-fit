@@ -147,7 +147,7 @@ input[type="time"]::-webkit-date-and-time-value{min-height:1.2em;line-height:nor
 }
 
 /* v1.17 · Filas compactas y arrastre directo del cuerpo */
-.routine-editor-row{gap:6px;min-width:0;padding:8px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.routine-editor-row{gap:6px;min-width:0;padding:8px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .routine-editor-row.is-dragging{opacity:.96;border-color:var(--blue);background:#10243a;box-shadow:0 10px 28px rgba(0,0,0,.42);transform:scale(1.015);z-index:2;position:relative;cursor:grabbing;touch-action:none}
 .routine-editor-row.is-selected{border-color:#344b68}
 .routine-editor-name{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
@@ -428,7 +428,7 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){min-height:44px;d
 <div id="v113Strength"></div>
 <div id="v113SuppProfile"></div>
 <div class="card" style="margin-top:12px"><button class="btn secondary block" onclick="reopenTutorial()">Ver tutorial</button></div>
-<div class="footnote">JOS Fit PWA v1.26</div>
+<div class="footnote">JOS Fit PWA v1.27</div>
 </section>
 </main>
 <div class="session-bar hide" id="sessionBar"><div class="sb-row"><div onclick="go('training')" style="flex:1;min-width:0"><span class="tiny">SESIÓN</span> <strong id="barSession">00:00</strong><strong id="jfRestInline" class="jf-rest-inline hide"> · DESCANSO <span id="jfRestInlineTime">01:30</span></strong></div><button aria-label="Expandir controles de sesión" aria-expanded="false" class="btn ghost small" onclick="toggleSessionBar()">＋</button></div><div class="rest-banner hide" id="restBanner"><div><div class="tiny" id="restLabel">DESCANSO</div><strong id="restTimer" onclick="editRestTime()" title="Toca para ajustar el tiempo">01:30</strong></div><div class="actions" style="margin:0"><button class="btn secondary small" onclick="adjustRest(-15)">−15s</button><button class="btn secondary small" onclick="adjustRest(15)">+15s</button><button class="btn small" onclick="stopRest()">Omitir</button></div></div></div>
@@ -908,7 +908,7 @@ function bindRoutineEditorDrag(list){
     if(routineDragState)clearTimeout(routineDragState.timer);
     const state={list,row,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,active:false,pointerType:e.pointerType,timer:null};
     routineDragState=state;
-    if(e.pointerType!=='mouse')state.timer=setTimeout(()=>activate(state),250);
+    if(e.pointerType!=='mouse')state.timer=setTimeout(()=>activate(state),320);
   });
   list.addEventListener('pointermove',e=>{
     const state=routineDragState;if(!state||e.pointerId!==state.pointerId)return;
@@ -1342,29 +1342,48 @@ function renderFoodBrowser(){
   renderFoodGroups(box,groups,q.length>1?'Los productos comerciales nuevos se buscan con el botón Marcas.':'Busca para filtrar la base mexicana o selecciona un alimento reciente.');
 }
 function onFoodInput(){renderFoodBrowser();}
+function offNutrients(n={}){
+  const val=(key,mult=1)=>{const v=n[key];if(v===undefined||v===null||v===''||!Number.isFinite(Number(v)))return null;return Number((Number(v)*mult).toFixed(3));};
+  return {
+    fiber_g:val('fiber_100g'), sugars_g:val('sugars_100g'), saturated_fat_g:val('saturated-fat_100g'),
+    salt_g:val('salt_100g'), sodium_mg:val('sodium_100g',1000), cholesterol_mg:val('cholesterol_100g',1000),
+    calcium_mg:val('calcium_100g',1000), iron_mg:val('iron_100g',1000), potassium_mg:val('potassium_100g',1000),
+    vitamin_c_mg:val('vitamin-c_100g',1000), vitamin_d_ug:val('vitamin-d_100g')
+  };
+}
+function offMacros(n={}){
+  const has=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
+  let kcal=has(n['energy-kcal_100g'])?Number(n['energy-kcal_100g']):NaN;
+  if(!Number.isFinite(kcal)&&has(n.energy_100g)){const kj=Number(n.energy_100g);kcal=Number.isFinite(kj)?kj/4.184:NaN;}
+  return [kcal,...['proteins_100g','carbohydrates_100g','fat_100g'].map(k=>has(n[k])?Number(n[k]):NaN)];
+}
 async function searchFoodOFF(){
   const q=document.getElementById('foodSearch').value.trim();if(q.length<2){toast('Escribe al menos dos letras');return}
-  if(Date.now()-foodSearchLock<1500){toast('Espera un momento antes de buscar');return}foodSearchLock=Date.now();
+  if(Date.now()-foodSearchLock<7000){toast('Para cuidar el límite de Open Food Facts, espera unos segundos entre búsquedas');return}foodSearchLock=Date.now();
   const box=document.getElementById('foodSearchResults');
-  if(!navigator.onLine){renderFoodBrowser();toast('Sin conexión: se muestran genéricos, frecuentes y marcas guardadas');return}
+  if(!navigator.onLine){renderFoodBrowser();toast('Sin conexión: se muestran alimentos guardados');return}
   try{
-    const url=`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,nutriments,code,quantity`;
-    const response=await fetch(url,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);
-    const result=await response.json();const products=(result.products||[]).filter(p=>p.product_name&&p.nutriments).map(p=>{
-      const n=p.nutriments||{};const rawKcal=n['energy-kcal_100g'],rawKj=n.energy_100g,rawProtein=n.proteins_100g,rawCarbs=n.carbohydrates_100g,rawFat=n.fat_100g;
-      const hasValue=v=>v!==undefined&&v!==null&&String(v).trim()!=='';let kcal=hasValue(rawKcal)?Number(rawKcal):NaN;if(!Number.isFinite(kcal)&&hasValue(rawKj)){const kj=Number(rawKj);kcal=Number.isFinite(kj)?kj/4.184:NaN;}
-      const protein=hasValue(rawProtein)?Number(rawProtein):NaN,carbs=hasValue(rawCarbs)?Number(rawCarbs):NaN,fat=hasValue(rawFat)?Number(rawFat):NaN;
-      if(![kcal,protein,carbs,fat].every(v=>Number.isFinite(v)&&v>=0))return null;
-      const code=String(p.code||'');return {id:code?'off:'+code:'',name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code,quantity:p.quantity||'',kcal,p:protein,c:carbs,f:fat,source:{name:'Open Food Facts',license:'ODbL-1.0',url:'https://world.openfoodfacts.org/'},quality:'etiqueta_reportada'};
+    // OFF aún mantiene su búsqueda de texto completo en CGI; v3 no ofrece búsqueda libre.
+    const url=`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,nutriments,code,quantity&lc=es&cc=mx`;
+    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+    if(!response.ok){const err=new Error('HTTP '+response.status);err.httpStatus=response.status;throw err;}
+    const result=await response.json();
+    const products=(result.products||[]).filter(p=>p.product_name&&p.nutriments).map(p=>{
+      const vals=offMacros(p.nutriments);if(!vals.every(v=>Number.isFinite(v)&&v>=0))return null;
+      const code=String(p.code||'');return {id:code?'off:'+code:'',name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code,quantity:p.quantity||'',kcal:vals[0],p:vals[1],c:vals[2],f:vals[3],nutrients:offNutrients(p.nutriments),source:{name:'Open Food Facts',license:'ODbL-1.0',url:'https://world.openfoodfacts.org/'},quality:'etiqueta_reportada'};
     }).filter(Boolean);
     products.forEach(p=>cacheFoodProduct(p,false));
     const base=findFoods(q),boxGroups=[...genericFoodGroups(base.generic),{label:'Tus frecuentes',items:base.frequent},{label:'Mis alimentos',items:base.created},{label:'Productos comerciales · Open Food Facts',items:products}];
-    renderFoodGroups(box,boxGroups,products.length?'Productos de marca añadidos a tu caché local.':'Open Food Facts no devolvió productos con calorías y proteína válidas.');save({render:false});
-  }catch(e){renderFoodBrowser();toast('No se pudo consultar Open Food Facts. Se conservan los datos locales.');}
+    renderFoodGroups(box,boxGroups,products.length?'Productos de marca añadidos a tu caché local.':`No hay productos con macros completos para “${q}”.`);save({render:false});
+  }catch(e){
+    renderFoodBrowser();
+    if(e.httpStatus===429||e.httpStatus===503)toast('Open Food Facts limitó temporalmente las consultas. Espera un minuto e intenta de nuevo.');
+    else toast('No se pudo consultar Open Food Facts. Tus alimentos locales siguen disponibles.');
+  }
 }
 function cacheFoodProduct(product,persist=true){
   if(!product||!String(product.name||'').trim())return;if(!Array.isArray(data.foodCache))data.foodCache=[];
-  const clean={id:product.id||(product.code?'off:'+String(product.code):''),name:String(product.name).trim(),brand:String(product.brand||''),kind:product.kind||(product.brand?'commercial':'custom'),code:String(product.code||''),quantity:String(product.quantity||''),kcal:Math.max(0,num(product.kcal)),p:Math.max(0,num(product.p)),c:Math.max(0,num(product.c)),f:Math.max(0,num(product.f)),source:product.source||null,quality:product.quality||'usuario_verificado',updatedAt:today()};
+  const clean={id:product.id||(product.code?'off:'+String(product.code):''),name:String(product.name).trim(),brand:String(product.brand||''),kind:product.kind||(product.brand?'commercial':'custom'),code:String(product.code||''),quantity:String(product.quantity||''),kcal:Math.max(0,num(product.kcal)),p:Math.max(0,num(product.p)),c:Math.max(0,num(product.c)),f:Math.max(0,num(product.f)),source:product.source||null,quality:product.quality||'usuario_verificado',nutrients:product.nutrients||null,updatedAt:today()};
   const key=foodNorm(clean.code||clean.name+'|'+clean.brand);const idx=data.foodCache.findIndex(p=>foodNorm(p.code||String(p.name||'')+'|'+(p.brand||''))===key);if(idx>=0)data.foodCache.splice(idx,1);
   data.foodCache.unshift(clean);if(data.foodCache.length>50)data.foodCache.length=50;if(persist)save({render:false});
 }
@@ -1380,7 +1399,7 @@ function selectFood(p,grams=100){
   pendingBarcodeCode=p.code||'';
   const set=(id,v)=>document.getElementById(id).value=v;set('foodName',p.brand&&foodKind(p)==='commercial'?`${p.name} (${p.brand})`:p.name);set('foodKcal100',p.kcal);set('foodP100',p.p);set('foodC100',p.c);set('foodF100',p.f);set('foodGrams',grams);
   renderFoodPortionOptions(p);const sel=document.getElementById('foodPortion');if(sel&&[...sel.options].some(o=>Number(o.value)===Number(grams)))sel.value=String(grams);
-  foodPick={id:p.id||'',kind:foodKind(p),brand:p.brand||'',code:p.code||'',source:p.source||null,quality:p.quality||'',name:p.name,portions:p.portions||[],fiber:p.fiber??null,fiberType:p.fiberType||p.fiber_type||null};
+  foodPick={id:p.id||'',kind:foodKind(p),brand:p.brand||'',code:p.code||'',source:p.source||null,quality:p.quality||'',name:p.name,portions:p.portions||[],fiber:p.fiber??p.nutrients?.fiber_g??null,fiberType:p.fiberType||p.fiber_type||null,nutrients:p.nutrients||null};
   if(foodKind(p)==='commercial')cacheFoodProduct(p);updateFoodPortion();toast(foodKind(p)==='generic'?'Alimento mexicano cargado':'Valores por 100 g cargados');
 }
 
@@ -1413,15 +1432,18 @@ async function handleBarcode(code){
   const cached=(data.foodCache||[]).find(p=>String(p.code||'')===code);
   if(!navigator.onLine){if(cached){await closeBarcodeScanner();selectFood(cached);toast('Producto recuperado de la caché offline');return;}document.getElementById('barcodeStatus').textContent='Sin conexión y sin producto guardado. Puedes capturarlo manualmente y asociar este código.';pendingBarcodeCode=code;document.getElementById('foodName').value=`Producto ${code}`;foodPick={kind:'commercial',code};return;}
   try{
-    const res=await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json?fields=product_name,brands,nutriments,code,quantity`,{headers:{Accept:'application/json'}});if(!res.ok)throw new Error('HTTP '+res.status);
+    const res=await fetch(`https://world.openfoodfacts.org/api/v3/product/${encodeURIComponent(code)}?fields=product_name,brands,nutriments,code,quantity`,{headers:{Accept:'application/json'}});
+    if(res.status===404){pendingBarcodeCode=code;foodPick={kind:'commercial',code};document.getElementById('foodName').value=`Producto ${code}`;await closeBarcodeScanner();toast('Producto no registrado en Open Food Facts. Puedes agregarlo manualmente.');return;}
+    if(!res.ok){const err=new Error('HTTP '+res.status);err.httpStatus=res.status;throw err;}
     const json=await res.json(),p=json.product;
-    if(json.status===1&&p?.product_name&&p.nutriments){const n=p.nutriments,hasValue=v=>v!==undefined&&v!==null&&String(v).trim()!=='';let kcal=hasValue(n['energy-kcal_100g'])?Number(n['energy-kcal_100g']):NaN;if(!Number.isFinite(kcal)&&hasValue(n.energy_100g)){const kj=Number(n.energy_100g);kcal=Number.isFinite(kj)?kj/4.184:NaN;}const vals=[kcal,...['proteins_100g','carbohydrates_100g','fat_100g'].map(k=>hasValue(n[k])?Number(n[k]):NaN)];
-      if(vals.every(v=>Number.isFinite(v)&&v>=0)){const product={id:'off:'+code,name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code,quantity:p.quantity||'',kcal:vals[0],p:vals[1],c:vals[2],f:vals[3],source:{name:'Open Food Facts',license:'ODbL-1.0',url:'https://world.openfoodfacts.org/'},quality:'etiqueta_reportada'};cacheFoodProduct(product);await closeBarcodeScanner();selectFood(product);document.getElementById('foodSearch').value=product.name;toast('Producto encontrado · guardado para uso offline');return;}
+    if(['success','success_with_warnings','success_with_errors'].includes(json.status)&&p?.product_name&&p.nutriments){const vals=offMacros(p.nutriments);
+      if(vals.every(v=>Number.isFinite(v)&&v>=0)){const product={id:'off:'+code,name:p.product_name,brand:p.brands||'Producto',kind:'commercial',code,quantity:p.quantity||'',kcal:vals[0],p:vals[1],c:vals[2],f:vals[3],nutrients:offNutrients(p.nutriments),source:{name:'Open Food Facts',license:'ODbL-1.0',url:'https://world.openfoodfacts.org/'},quality:'etiqueta_reportada'};cacheFoodProduct(product);await closeBarcodeScanner();selectFood(product);document.getElementById('foodSearch').value=product.name;toast('Producto encontrado · guardado para uso offline');return;}
       pendingBarcodeCode=code;foodPick={kind:'commercial',code,brand:p.brands||'Producto'};document.getElementById('foodName').value=p.product_name;await closeBarcodeScanner();toast('Producto encontrado sin macros completos: complétalos manualmente');return;
     }
-    pendingBarcodeCode=code;foodPick={kind:'commercial',code};document.getElementById('foodName').value=`Producto ${code}`;await closeBarcodeScanner();toast('No está en Open Food Facts. Puedes agregarlo manualmente.');
+    pendingBarcodeCode=code;foodPick={kind:'commercial',code};document.getElementById('foodName').value=`Producto ${code}`;await closeBarcodeScanner();toast(json.status==='failure'?'Open Food Facts no pudo completar la consulta. Puedes capturarlo manualmente.':'Producto no encontrado. Puedes agregarlo manualmente.');
   }catch(e){
     if(cached){await closeBarcodeScanner();selectFood(cached);toast('API no disponible · producto recuperado de caché');return;}
+    if(e.httpStatus===429||e.httpStatus===503){document.getElementById('barcodeStatus').textContent='Open Food Facts limitó temporalmente las consultas. Intenta más tarde o captura el producto manualmente.';return;}
     pendingBarcodeCode=code;foodPick={kind:'commercial',code};document.getElementById('foodName').value=`Producto ${code}`;document.getElementById('barcodeStatus').textContent='No se pudo consultar Open Food Facts. Completa los macros manualmente para guardar el código.';
   }
 }
@@ -1441,7 +1463,7 @@ function addFood(){
   const productMeta=foodPick||{};
   const mealFiber=productMeta.fiber!==null&&productMeta.fiber!==undefined&&Number.isFinite(Number(productMeta.fiber))?fmt(portion.grams/100*num(productMeta.fiber)):null;
   currentDay().meals.push({name,kcal:fmt(portion.kcal),p:fmt(portion.p),c:fmt(portion.c),f:fmt(portion.f),fiber:mealFiber,fiberType:productMeta.fiberType||null,grams:portion.grams,type,b,foodId:productMeta.id||'',foodKind:productMeta.kind||'custom',brand:productMeta.brand||'',code:productMeta.code||pendingBarcodeCode||'',time:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})});
-  if(productMeta.kind==='commercial'||pendingBarcodeCode){cacheFoodProduct({name,brand:productMeta.brand||'',kind:'commercial',code:productMeta.code||pendingBarcodeCode,kcal:b[0],p:b[1],c:b[2],f:b[3]},false)}
+  if(productMeta.kind==='commercial'||pendingBarcodeCode){cacheFoodProduct({name,brand:productMeta.brand||'',kind:'commercial',code:productMeta.code||pendingBarcodeCode,kcal:b[0],p:b[1],c:b[2],f:b[3],nutrients:productMeta.nutrients||null},false)}
   else if(productMeta.kind!=='generic'){cacheFoodProduct({name,kind:'custom',kcal:b[0],p:b[1],c:b[2],f:b[3]},false)}
   pendingBarcodeCode='';clearFoodForm();save();toast('Alimento registrado');
 }
@@ -2577,16 +2599,18 @@ function saveCheckin(){
 
 // --- Food detail bottom sheet, search list remains underneath.
 let foodDetailProduct=null;
-function foodDetailsData(p){return {name:p.name||'Alimento',kind:foodKind(p),brand:p.brand||'',state:p.state||'estado no especificado',kcal:num(p.kcal),p:num(p.p),c:num(p.c),f:num(p.f),fiber:p.fiber??null,fiberType:p.fiberType||p.fiber_type||null,sodium:p.sodium_mg??p.sodium??null,portions:p.portions||[],quality:p.quality||'',energyDeviation:num(p.energy_deviation_pct),source:p.source||null,code:p.code||'',id:p.id||''}}
+function foodDetailsData(p){const n=p.nutrients||{};return {name:p.name||'Alimento',kind:foodKind(p),brand:p.brand||'',state:p.state||'estado no especificado',kcal:num(p.kcal),p:num(p.p),c:num(p.c),f:num(p.f),fiber:p.fiber??n.fiber_g??null,fiberType:p.fiberType||p.fiber_type||null,sodium:p.sodium_mg??n.sodium_mg??p.sodium??null,nutrients:n,portions:p.portions||[],quality:p.quality||'',energyDeviation:num(p.energy_deviation_pct),source:p.source||null,code:p.code||'',id:p.id||''}}
 function renderFoodDetail(p,grams=null){grams=Number(grams)>0?Number(grams):(num(p?.portions?.[0]?.grams)||100);
   const d=foodDetailsData(p),energy={p:d.p*4,c:d.c*4,f:d.f*9},total=energy.p+energy.c+energy.f||1,pct={p:energy.p/total*100,c:energy.c/total*100,f:energy.f/total*100};
   const brand=d.kind==='generic'?`Genérico · ${d.state}`:d.brand||(d.kind==='commercial'?'Producto comercial':'Creado por ti');
   const portions=[...d.portions,{label:'100 g',grams:100}];
+  const nutrientDefs=[['fiber_g','Fibra dietaria total','g'],['sugars_g','Azúcares','g'],['saturated_fat_g','Grasas saturadas','g'],['salt_g','Sal','g'],['sodium_mg','Sodio','mg'],['cholesterol_mg','Colesterol','mg'],['calcium_mg','Calcio','mg'],['iron_mg','Hierro','mg'],['potassium_mg','Potasio','mg'],['vitamin_c_mg','Vitamina C','mg'],['vitamin_d_ug','Vitamina D','µg']];
+  const nutrientRows=nutrientDefs.filter(([key])=>d.nutrients[key]!==null&&d.nutrients[key]!==undefined&&Number.isFinite(Number(d.nutrients[key]))).map(([key,label,unit])=>`<div class="row"><span>${label}</span><strong>${fmt(d.nutrients[key])} ${unit}</strong></div>`).join('');
   const fiber=d.fiber!==null&&Number.isFinite(Number(d.fiber))?`<div class="row"><span>Fibra dietaria total</span><strong>${fmt(d.fiber)} g</strong></div>`:'';
   const sodium=d.sodium!==null&&Number.isFinite(Number(d.sodium))?`<div class="row"><span>Sodio</span><strong>${fmt(d.sodium)} mg</strong></div>`:'';
   const quality=d.quality==='analizado_con_desviacion_energetica'||Math.abs(d.energyDeviation)>10?`<p class="recovery-box">Revisar energía: la diferencia entre energía declarada y cálculo de macros supera el umbral de referencia. Se conservan los valores originales de la fuente.</p>`:'';
   const sourceName=d.source&&d.source.name?d.source.name:'';const attrib=sourceName==='INCMNSZ / SiAgroBD / CONABIO'?'INCMNSZ · SiAgroBD · CONABIO':sourceName||(d.kind==='generic'?'INCMNSZ · SiAgroBD · CONABIO':d.kind==='commercial'?'Open Food Facts / etiqueta del producto':'Alimento creado por ti');
-  return `<div class="tiny">${escapeHTML(brand)} · Datos por 100 g</div><div class="food-detail-grid" style="margin:12px 0"><div class="food-detail-macro"><small>ENERGÍA</small><b>${fmt(d.kcal)}</b><small>kcal</small></div><div class="food-detail-macro"><small>PROTEÍNA</small><b>${fmt(d.p)}</b><small>g</small></div><div class="food-detail-macro"><small>CARBOHIDRATOS</small><b>${fmt(d.c)}</b><small>g</small></div><div class="food-detail-macro"><small>GRASAS</small><b>${fmt(d.f)}</b><small>g</small></div></div><div class="tiny">Distribución energética aproximada de los macros</div><div class="food-macro-bar"><span style="width:${pct.p}%;background:#168cff"></span><span style="width:${pct.c}%;background:#32d583"></span><span style="width:${pct.f}%;background:#ffb454"></span></div><div class="row tiny"><span>Proteína ${Math.round(pct.p)}%</span><span>Carbs ${Math.round(pct.c)}%</span><span>Grasas ${Math.round(pct.f)}%</span></div>${quality}<details class="disclosure" style="margin-top:12px"><summary>Información Nutricional</summary><div class="disclosure-body grid">${fiber}${sodium||'<span class="tiny">Sodio: sin dato disponible en la fuente.</span>'}${!fiber?'<span class="tiny">Fibra dietaria total: sin dato disponible en la fuente.</span>':''}</div></details><div class="divider"></div><div class="formgrid"><div class="field"><label>Cantidad (g)</label><input id="foodDetailGramsLegacy" type="number" min="1" max="5000" step="1" value="${Math.max(1,num(grams)||100)}" oninput="updateFoodDetailTotals()"></div><div class="field"><label>Porción doméstica</label><select id="foodDetailPortionLegacy" onchange="applyFoodDetailPortion()">${portions.map(x=>`<option value="${num(x.grams)}" ${Number(x.grams)===Number(grams)?'selected':''}>${escapeHTML(x.label)} · ${num(x.grams)} g</option>`).join('')}</select></div><div class="field"><label>Agregar a</label><select id="foodDetailMealLegacy"><option>Desayuno</option><option>Comida</option><option>Cena</option><option>Snack</option></select></div><div class="field"><label>Totales de esta porción</label><div id="foodDetailTotalsLegacy" class="tiny" style="padding:10px;background:#0b0f16;border-radius:10px"></div></div></div><div class="row" style="margin-top:12px"><button id="foodDetailFavorite" class="btn secondary" type="button" onclick="toggleFoodFavoriteDetail()">${foodIsFavorite(p)?'♥ Favorito':'♡ Favorito'}</button><button class="btn" type="button" onclick="addFoodFromDetail()">Agregar alimento</button></div><p class="footnote">Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO.</p><details class="disclosure"><summary>Fuente</summary><div class="disclosure-body tiny">${escapeHTML(attrib)}. Valores expresados por 100 g de alimento; verifica preparación y porción real.</div></details>`;
+  return `<div class="tiny">${escapeHTML(brand)} · Datos por 100 g</div><div class="food-detail-grid" style="margin:12px 0"><div class="food-detail-macro"><small>ENERGÍA</small><b>${fmt(d.kcal)}</b><small>kcal</small></div><div class="food-detail-macro"><small>PROTEÍNA</small><b>${fmt(d.p)}</b><small>g</small></div><div class="food-detail-macro"><small>CARBOHIDRATOS</small><b>${fmt(d.c)}</b><small>g</small></div><div class="food-detail-macro"><small>GRASAS</small><b>${fmt(d.f)}</b><small>g</small></div></div><div class="tiny">Distribución energética aproximada de los macros</div><div class="food-macro-bar"><span style="width:${pct.p}%;background:#168cff"></span><span style="width:${pct.c}%;background:#32d583"></span><span style="width:${pct.f}%;background:#ffb454"></span></div><div class="row tiny"><span>Proteína ${Math.round(pct.p)}%</span><span>Carbs ${Math.round(pct.c)}%</span><span>Grasas ${Math.round(pct.f)}%</span></div>${quality}<details class="disclosure" style="margin-top:12px"><summary>Información Nutricional</summary><div class="disclosure-body grid">${nutrientRows||fiber+sodium||'<span class="tiny">La fuente no proporciona información nutricional ampliada para este alimento.</span>'}</div></details><div class="divider"></div><div class="formgrid"><div class="field"><label>Cantidad (g)</label><input id="foodDetailGrams" type="number" min="1" max="5000" step="1" value="${Math.max(1,num(grams)||100)}" oninput="updateFoodDetailTotals()"></div><div class="field"><label>Porción doméstica</label><select id="foodDetailPortion" onchange="applyFoodDetailPortion()">${portions.map(x=>`<option value="${num(x.grams)}" ${Number(x.grams)===Number(grams)?'selected':''}>${escapeHTML(x.label)} · ${num(x.grams)} g</option>`).join('')}</select></div><div class="field"><label>Agregar a</label><select id="foodDetailMeal"><option>Desayuno</option><option>Comida</option><option>Cena</option><option>Snack</option></select></div><div class="field"><label>Totales de esta porción</label><div id="foodDetailTotals" class="tiny" style="padding:10px;background:#0b0f16;border-radius:10px"></div></div></div><div class="row" style="margin-top:12px"><button id="foodDetailFavorite" class="btn secondary" type="button" onclick="toggleFoodFavoriteDetail()">${foodIsFavorite(p)?'♥ Favorito':'♡ Favorito'}</button><button class="btn" type="button" onclick="addFoodFromDetail()">Agregar alimento</button></div><p class="footnote">Fuente: Tabla de composición de alimentos extendida 2019, INCMNSZ, vía SiAgroBD/CONABIO.</p><details class="disclosure"><summary>Fuente</summary><div class="disclosure-body tiny">${escapeHTML(attrib)}. Valores expresados por 100 g de alimento; verifica preparación y porción real.</div></details>`;
 }
 function openFoodDetail(p,grams=null){grams=Number(grams)>0?Number(grams):(num(p?.portions?.[0]?.grams)||100);foodDetailProduct=p;document.getElementById('foodDetailTitle').textContent=p.name||'Alimento';document.getElementById('foodDetailContent').innerHTML=renderFoodDetail(p,grams);updateFoodDetailTotals();openSheet('foodDetailModal')}
 function updateFoodDetailTotals(){const p=foodDetailProduct;if(!p)return;const g=Math.max(0,num(document.getElementById('foodDetailGrams')?.value)||0),f=g/100,k=num(p.kcal)*f,pr=num(p.p)*f,c=num(p.c)*f,fa=num(p.f)*f,el=document.getElementById('foodDetailTotals');if(el)el.textContent=`${Math.round(k)} kcal · P ${fmt(pr)} g · C ${fmt(c)} g · G ${fmt(fa)} g`}
@@ -3367,7 +3391,7 @@ renderInitial();addExampleModeButton();addGlossaryHelpButtons();
 maybeShowBackupReminder();
 loadMexicanFoodCatalog();
 
-// JOS Fit v1.26 — hotfix de integridad del catálogo (sobre v1.25.1)
+// JOS Fit v1.25 — estabilización de avisos, sesión y accesibilidad
 (function(){
   const _renderActiveWorkoutQuality=renderActiveWorkout;
   function applyWorkoutFocus(){
